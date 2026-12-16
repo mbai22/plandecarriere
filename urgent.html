@@ -25,6 +25,19 @@
     details summary { cursor: pointer; color: var(--text-heading); font-weight: 600; font-size: 1.1rem; margin-bottom: 16px; }
     details summary span { color: var(--text-dim); font-weight: 400; font-size: 0.85rem; }
     tr.past td { color: var(--text-dim); }
+    .chance { font-size: 0.68rem; margin-left: 4px; cursor: help; white-space: nowrap; }
+    .chance-h { background: #e4f4d4; color: #2f6b12; border: 1px solid #c4e3a6; }
+    .chance-m { background: #fdf3d8; color: #8a6410; border: 1px solid #f0dca0; }
+    .chance-l { background: var(--bg); color: var(--text-dim); border: 1px solid var(--border); }
+    .filters button.mine { margin-left: auto; }
+    .filters button.mine.on { color: #2f6b12; border-color: #6a9a12; background: #e4f4d4; }
+    .chances-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
+    .chances-grid h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--text-heading); }
+    .chances-grid ul { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 0.85rem; line-height: 1.7; }
+    .chances-grid .col { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); }
+    .chances-grid .col-h { background: #f3faea; border-color: #c4e3a6; }
+    .chances-grid .col-m { background: #fffaeb; border-color: #f0dca0; }
+    @media (max-width: 860px) { .chances-grid { grid-template-columns: 1fr; } .filters button.mine { margin-left: 0; } }
     .empty { display: none; padding: 18px; color: var(--text-dim); font-size: 0.85rem; text-align: center; }
   </style>
 </head>
@@ -47,6 +60,39 @@
         </div>
       </div>
 
+      <div class="card" style="margin-bottom:40px">
+        <strong style="color:var(--text-heading)"><i data-lucide="target"></i> Mes vraies chances</strong>
+        <p class="note" style="margin-top:6px">Selon mon profil : 26-30 ans, Licence 10-12/20, anglais débutant, francophone. Passe la souris sur une étiquette pour voir la raison.</p>
+        <div class="chances-grid">
+          <div class="col col-h">
+            <h4><i data-lucide="circle-check" class="i-ok"></i> À faire maintenant</h4>
+            <ul>
+              <li><strong>AICD Hackathon</strong> : s'inscrire avant le 6 jan</li>
+              <li><strong>Master SISC Dschang</strong> ou <strong>UNT Tchad</strong> : le master le plus réaliste</li>
+              <li><strong>CNOU Tchad</strong> : bourses Maroc/Algérie en français</li>
+              <li>Programmes locaux : CESERH, Wenaklabs, ONAPE, NIT, IA Gouvernement</li>
+              <li>Certificats gratuits : Cisco, freeCodeCamp, Coursera (aide financière)</li>
+            </ul>
+          </div>
+          <div class="col col-m">
+            <h4><i data-lucide="trending-up"></i> Possible avec un bon dossier</h4>
+            <ul>
+              <li><strong>Bourse BID</strong> (8 jan) : Tchad prioritaire, moins de 30 ans</li>
+              <li><strong>CSC Chine</strong> via une université (type B)</li>
+              <li><strong>Mastercard Fdn Associates</strong> (Talent2Africa, francophone)</li>
+              <li>Microsoft Datacenter, Andela, ALX : un peu d'anglais suffit pour suivre</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4><i data-lucide="clock"></i> Plus tard, après l'anglais</h4>
+            <ul>
+              <li>Erasmus Mundus, E-JUST, CMU Africa, Hungaricum, Cambridge, Eiffel</li>
+              <li><strong>Clé :</strong> viser l'anglais B1-B2 (test Duolingo English Test ~60$) et monter un portfolio GitHub. Ces bourses rouvrent chaque année : objectif rentrée 2028</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
       <span class="section-label">Urgent</span>
       <h2>Deadlines des 4 prochains mois</h2>
       <div class="filters" id="filters">
@@ -58,6 +104,7 @@
         <button data-v="cyber"><i data-lucide="shield-check"></i> Cyber</button>
         <button data-v="cloud"><i data-lucide="cloud"></i> Cloud</button>
         <button data-v="support"><i data-lucide="wrench"></i> Support / Réseaux</button>
+        <button class="mine" id="mine"><i data-lucide="target"></i> Mes bonnes chances</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -65,162 +112,162 @@
             <tr><th>Opportunité</th><th>Voie</th><th>Deadline</th><th>Coût</th><th>Détail</th></tr>
           </thead>
           <tbody>
-            <tr data-voie="cloud support">
-              <td><strong>Microsoft Datacenter Academy Bootcamp 2027</strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="cloud support" data-chance="m">
+              <td><strong>Microsoft Datacenter Academy Bootcamp 2027</strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-m" title="Inscription ouverte, mais formation en anglais">Possible</span></td>
               <td><span class="tag tag-voie">Cloud</span><span class="tag tag-voie">Support / Réseaux</span></td>
               <td><span class="tag tag-hot">18 déc 2026 <i data-lucide="triangle-alert" class="i-warn"></i></span></td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Formation 100% en ligne aux métiers des data centers (infrastructure, réseaux), début 11 janvier 2027, Afrique éligible</td>
             </tr>
-            <tr data-voie="front cloud data">
-              <td><strong>Andela Learning Community</strong> (Google)</td>
+            <tr data-voie="front cloud data" data-chance="m">
+              <td><strong>Andela Learning Community</strong> (Google) <span class="tag chance chance-m" title="Ouvert à tous, cours en anglais">Possible</span></td>
               <td><span class="tag tag-voie">Front / Mobile</span><span class="tag tag-voie">Cloud</span><span class="tag tag-voie">Data & IA</span></td>
               <td><span class="tag tag-hot">31 déc 2026</span></td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Dev Mobile, Cloud GCP, Data Engineering, ML — certif + placement Andela</td>
             </tr>
-            <tr data-voie="cyber">
-              <td><strong><a href="https://haic.fi/admission-period-open-for-new-erasmus-mundus-programme-cybersure-masters-programme-in-cybersecurity-and-assurance/" target="_blank">CYBERSURE Erasmus Mundus</a></strong></td>
+            <tr data-voie="cyber" data-chance="l">
+              <td><strong><a href="https://haic.fi/admission-period-open-for-new-erasmus-mundus-programme-cybersure-masters-programme-in-cybersecurity-and-assurance/" target="_blank">CYBERSURE Erasmus Mundus</a></strong> <span class="tag chance chance-l" title="Master très sélectif, anglais B2 exigé">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Cyber</span></td>
               <td><span class="tag tag-hot">4 jan 2027</span></td>
               <td><span class="tag tag-free">Bourse complète</span></td>
               <td>Master cybersécurité (Norvège + Finlande), frais + voyage + allocation mensuelle</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong><a href="https://www.campusfrance.org" target="_blank">Bourse Eiffel 2027</a></strong> (France)</td>
+            <tr data-voie="all" data-chance="l">
+              <td><strong><a href="https://www.campusfrance.org" target="_blank">Bourse Eiffel 2027</a></strong> (France) <span class="tag chance chance-l" title="Bourse d'excellence : mention Bien en général">Difficile pour l'instant</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td><span class="tag tag-hot">6 jan 2027 (dossier déposé par l'école)</span></td>
               <td><span class="tag tag-free">jusqu'à 2 100€/mois</span></td>
               <td>Dates internes des écoles passées (nov.) : seulement si une école t'a déjà accepté pour la présenter</td>
             </tr>
-            <tr data-voie="data front">
-              <td><strong><a href="https://internshala.com/competitions/aicd-global-hackathon-2027/" target="_blank">AICD Global Hackathon 2027</a></strong> (App + Agent) <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="data front" data-chance="h">
+              <td><strong><a href="https://internshala.com/competitions/aicd-global-hackathon-2027/" target="_blank">AICD Global Hackathon 2027</a></strong> (App + Agent) <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-h" title="Inscription libre : tu participes à coup sûr">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Data & IA</span><span class="tag tag-voie">Front / Mobile</span></td>
               <td><span class="tag tag-hot">6 jan 2027 (inscription)</span></td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Hackathon en ligne, équipes de 2 à 5 : une app + un agent IA. Projet à rendre le 8 fév, finale mondiale en avril. Bon pour le portfolio</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong><a href="https://www.isdb.org/scholarships" target="_blank">Bourse Banque islamique de développement (BID)</a> 2027/28</strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong><a href="https://www.isdb.org/scholarships" target="_blank">Bourse Banque islamique de développement (BID)</a> 2027/28</strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-m" title="Tchad pays prioritaire, moins de 30 ans OK ; dossier solide nécessaire">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td><span class="tag tag-hot">8 jan 2027</span></td>
               <td><span class="tag tag-free">Bourse</span></td>
               <td>Licence/Master/PhD, informatique incluse ; le Tchad est pays membre. Montants et critères à vérifier sur le site officiel</td>
             </tr>
-            <tr data-voie="back data">
-              <td><strong><a href="https://ejust.edu.eg/international-scholarships" target="_blank">E-JUST TICAD9 African Scholarship</a> (Égypte)</strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="back data" data-chance="l">
+              <td><strong><a href="https://ejust.edu.eg/international-scholarships" target="_blank">E-JUST TICAD9 African Scholarship</a> (Égypte)</strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-l" title="Cours et entretien en anglais">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Back-end</span><span class="tag tag-voie">Data & IA</span></td>
               <td><span class="tag tag-hot">10 jan 2027</span></td>
               <td><span class="tag tag-free">100% + vie</span></td>
               <td>Master/PhD à l'université Égypte-Japon (JICA), informatique incluse ; frais + logement + allocation + billet, 20 places Master</td>
             </tr>
-            <tr data-voie="data">
-              <td><strong><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">Erasmus Mundus DEAI</a></strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="data" data-chance="l">
+              <td><strong><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">Erasmus Mundus DEAI</a></strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-l" title="Très sélectif, anglais B2">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Data & IA</span></td>
               <td><span class="tag tag-hot">11 jan 2027</span></td>
               <td><span class="tag tag-free">1 400€/mois + frais</span></td>
               <td>Master ingénierie des données et intelligence artificielle, 2027-2029</td>
             </tr>
-            <tr data-voie="back data">
-              <td><strong><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">Erasmus Mundus EDISS</a></strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="back data" data-chance="l">
+              <td><strong><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">Erasmus Mundus EDISS</a></strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-l" title="Très sélectif, anglais B2">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Back-end</span><span class="tag tag-voie">Data & IA</span></td>
               <td><span class="tag tag-hot">12 jan 2027</span></td>
               <td><span class="tag tag-free">Bourse complète</span></td>
               <td>Master génie logiciel + data + systèmes intelligents (Finlande, Suède…), dépôt sur opintopolku.fi ; <strong>le plus proche de ton profil</strong></td>
             </tr>
-            <tr data-voie="data back">
-              <td><strong><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">Autres Erasmus Mundus</a></strong> (IA, data, logiciel)</td>
+            <tr data-voie="data back" data-chance="l">
+              <td><strong><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">Autres Erasmus Mundus</a></strong> (IA, data, logiciel) <span class="tag chance chance-l" title="Très sélectif, anglais B2">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Data & IA</span><span class="tag tag-voie">Back-end</span></td>
               <td><span class="tag tag-hot">déc 2026 → jan 2027</span></td>
               <td><span class="tag tag-free">~1 400€/mois + frais</span></td>
               <td>Chaque master a sa propre date : consulter le catalogue et postuler à 2-3 programmes</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>Cambridge Mastercard Foundation Scholars</strong> 2027</td>
+            <tr data-voie="all" data-chance="l">
+              <td><strong>Cambridge Mastercard Foundation Scholars</strong> 2027 <span class="tag chance chance-l" title="Excellence académique + anglais IELTS 7">Difficile pour l'instant</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td><span class="tag tag-hot">déc 2026 / jan 2027</span></td>
               <td><span class="tag tag-free">100%</span></td>
               <td>Master à Cambridge, date selon le cursus choisi</td>
             </tr>
-            <tr data-voie="back data">
-              <td><strong>CMU Africa Mastercard</strong> (Rwanda)</td>
+            <tr data-voie="back data" data-chance="l">
+              <td><strong>CMU Africa Mastercard</strong> (Rwanda) <span class="tag chance chance-l" title="Sélectif, test d'anglais exigé">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Back-end</span><span class="tag tag-voie">Data & IA</span></td>
               <td><span class="tag tag-hot">15 jan 2027 (date finale)</span></td>
               <td><span class="tag tag-free">100%</span></td>
               <td>MS Information Technology, ECE ou Engineering AI — Carnegie Mellon à Kigali ; après le 15 déc, test d'anglais exigé</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong><a href="https://stipendiumhungaricum.hu" target="_blank">Stipendium Hungaricum 2027/28</a> (Hongrie)</strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="all" data-chance="l">
+              <td><strong><a href="https://stipendiumhungaricum.hu" target="_blank">Stipendium Hungaricum 2027/28</a> (Hongrie)</strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-l" title="Tchad éligible, mais programmes en anglais B2">Difficile pour l'instant</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td><span class="tag tag-hot">15 jan 2027, 14h CET</span></td>
               <td><span class="tag tag-free">100% + allocation</span></td>
               <td>Ouvert officiellement le 14 déc. Il faut aussi la nomination du ministère tchadien (date interne plus tôt : se renseigner vite)</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong><a href="https://tech4africa.org" target="_blank">Tech for Africa</a> — mentorat</strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong><a href="https://tech4africa.org" target="_blank">Tech for Africa</a> — mentorat</strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-m" title="Mentorat gratuit, échanges en anglais">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Recrutement déc 2026 → jan 2027</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>6 mois de mentorat individuel carrière pour étudiants et diplômés en Afrique</td>
             </tr>
-            <tr data-voie="front back">
-              <td><strong><a href="https://www.outreachy.org" target="_blank">Outreachy</a> (stage mai-août 2027)</strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="front back" data-chance="l">
+              <td><strong><a href="https://www.outreachy.org" target="_blank">Outreachy</a> (stage mai-août 2027)</strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-l" title="Très peu de places, tout en anglais">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Front / Mobile</span><span class="tag tag-voie">Back-end</span></td>
               <td>~ jan-fév 2027 (à confirmer)</td>
               <td><span class="tag tag-free">7 000$ payé</span></td>
               <td>Stage open source 100% à distance, 3 mois, pour personnes sous-représentées dans la tech ; vérifier l'éligibilité</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong><a href="https://www.turkiyeburslari.gov.tr" target="_blank">Türkiye Burslari 2027</a></strong> (Turquie)</td>
+            <tr data-voie="all" data-chance="l">
+              <td><strong><a href="https://www.turkiyeburslari.gov.tr" target="_blank">Türkiye Burslari 2027</a></strong> (Turquie) <span class="tag chance chance-l" title="Cours en turc (pas besoin d'anglais) mais 3-5 % d'admis, notes élevées">Difficile pour l'instant</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td><span class="tag tag-hot">10 jan → 20 fév 2027</span></td>
               <td><span class="tag tag-free">100% + allocation</span></td>
               <td>Licence/Master/PhD, logement + assurance + billet. Dates prévues (comme 2026), annonce officielle attendue fin décembre</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong><a href="https://www.campuschina.org" target="_blank">Bourse gouvernement chinois (CSC)</a></strong> 2027</td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong><a href="https://www.campuschina.org" target="_blank">Bourse gouvernement chinois (CSC)</a></strong> 2027 <span class="tag chance chance-m" title="Moins de 35 ans OK ; passer par une université (type B) augmente les chances">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td><span class="tag tag-hot">déc 2026 → avr 2027</span></td>
               <td><span class="tag tag-free">100% + 3 000 RMB/mois</span></td>
               <td>Master en Chine, via l'ambassade (type A) ou une université (type B), moins de 35 ans</td>
             </tr>
-            <tr data-voie="data">
-              <td><strong>AIMS Quantum Africa</strong> (IBM Quantum)</td>
+            <tr data-voie="data" data-chance="l">
+              <td><strong>AIMS Quantum Africa</strong> (IBM Quantum) <span class="tag chance chance-l" title="Niveau très élevé en mathématiques">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Data & IA</span></td>
               <td><span class="tag tag-hot">28 fév 2027</span></td>
               <td><span class="tag tag-free">100% frais + vie</span></td>
               <td>Master en calcul quantique, campus AIMS Afrique, bourse complète</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong><a href="https://www.studyinkorea.go.kr" target="_blank">Global Korea Scholarship</a></strong> Master 2027</td>
+            <tr data-voie="all" data-chance="l">
+              <td><strong><a href="https://www.studyinkorea.go.kr" target="_blank">Global Korea Scholarship</a></strong> Master 2027 <span class="tag chance chance-l" title="Notes élevées exigées (80 % ou plus)">Difficile pour l'instant</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Appel attendu fév-mars 2027</td>
               <td><span class="tag tag-free">100% + coréen 1 an</span></td>
               <td>Master en Corée du Sud ; préparer le dossier dès maintenant</td>
             </tr>
-            <tr data-voie="data">
-              <td><strong><a href="https://ai.aims.ac.za" target="_blank">AIMS AI for Science</a></strong> (Google DeepMind)</td>
+            <tr data-voie="data" data-chance="l">
+              <td><strong><a href="https://ai.aims.ac.za" target="_blank">AIMS AI for Science</a></strong> (Google DeepMind) <span class="tag chance chance-l" title="Très sélectif, en anglais">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Data & IA</span></td>
               <td>~ mars 2027 (à confirmer)</td>
               <td><span class="tag tag-free">100% résidentiel</span></td>
               <td>Master 1 an en IA appliquée aux sciences, Afrique du Sud</td>
             </tr>
-            <tr data-voie="front back">
-              <td><strong><a href="https://summerofcode.withgoogle.com" target="_blank">Google Summer of Code 2027</a></strong> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="front back" data-chance="l">
+              <td><strong><a href="https://summerofcode.withgoogle.com" target="_blank">Google Summer of Code 2027</a></strong> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-l" title="Contributions open source en anglais : possible plus tard">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Front / Mobile</span><span class="tag tag-voie">Back-end</span></td>
               <td><span class="tag tag-hot">15 → 30 mars 2027</span></td>
               <td><span class="tag tag-free">Bourse payée</span></td>
               <td>Projet open source à distance avec mentor (mai-août). Ouvert aux étudiants et débutants en open source, 18 ans et plus. Choisir une organisation et contribuer dès janvier</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>DAAD STEM Master</strong> (Allemagne)</td>
+            <tr data-voie="all" data-chance="l">
+              <td><strong>DAAD STEM Master</strong> (Allemagne) <span class="tag chance chance-l" title="Notes élevées + anglais">Difficile pour l'instant</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>2027 (variable)</td>
               <td><span class="tag tag-free">100% frais + 934-1300€/mois</span></td>
               <td>Bourse pour Master en sciences/ingénierie, tous pays africains</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>Pan African University (PAU)</strong></td>
+            <tr data-voie="all" data-chance="l">
+              <td><strong>Pan African University (PAU)</strong> <span class="tag chance chance-l" title="Limite d'âge (25 ans pour les hommes)">Difficile pour l'instant</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Appel 2027/28 pas encore publié</td>
               <td><span class="tag tag-free">100% + vie</span></td>
@@ -238,253 +285,253 @@
             <tr><th>Opportunité</th><th>Voie</th><th>Deadline</th><th>Coût</th><th>Détail</th></tr>
           </thead>
           <tbody>
-            <tr data-voie="all">
-              <td><strong><a href="https://www.unt.td/appels-a-candidatures.html" target="_blank">Université Numérique du Tchad — Master 1</a></strong> <span class="tag tag-td">Tchad</span> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="all" data-chance="h">
+              <td><strong><a href="https://www.unt.td/appels-a-candidatures.html" target="_blank">Université Numérique du Tchad — Master 1</a></strong> <span class="tag tag-td">Tchad</span> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-h" title="En français, au Tchad, admission sur dossier">Bonnes chances</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Recrutement 2026-2027 (date à vérifier)</td>
               <td><span class="tag tag-paid">Frais d'inscription</span></td>
               <td>Master en ligne depuis le Tchad : à comparer avec le Master SISC de Dschang</td>
             </tr>
-            <tr data-voie="data">
-              <td><strong><a href="https://www.jobrapide.org/offres/bourses-etude/le-cabinet-ceserh-lance-un-avis-de-bourses-de-formation-en-intelligence-artificielle-pour-jeunes-ndjamena-tchad/" target="_blank">Bourses formation IA — Cabinet CESERH</a></strong> <span class="tag tag-td">Tchad</span> <i data-lucide="sparkles" class="i-new"></i></td>
+            <tr data-voie="data" data-chance="h">
+              <td><strong><a href="https://www.jobrapide.org/offres/bourses-etude/le-cabinet-ceserh-lance-un-avis-de-bourses-de-formation-en-intelligence-artificielle-pour-jeunes-ndjamena-tchad/" target="_blank">Bourses formation IA — Cabinet CESERH</a></strong> <span class="tag tag-td">Tchad</span> <i data-lucide="sparkles" class="i-new"></i> <span class="tag chance chance-h" title="Formation locale, 18-30 ans">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Data & IA</span></td>
               <td>À contacter (date non publiée)</td>
               <td><span class="tag tag-free">Bourse</span></td>
               <td>Formation en intelligence artificielle à N'Djamena, 18-30 ans</td>
             </tr>
-            <tr data-voie="back cyber">
-              <td><strong><a href="https://foad-master.univ-dschang.org/" target="_blank">Master SISC — Université de Dschang</a></strong></td>
+            <tr data-voie="back cyber" data-chance="h">
+              <td><strong><a href="https://foad-master.univ-dschang.org/" target="_blank">Master SISC — Université de Dschang</a></strong> <span class="tag chance chance-h" title="Tu es diplômé de Dschang, en français, en ligne">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Back-end</span><span class="tag tag-voie">Cyber</span></td>
               <td>Rentrée 2027 (à confirmer)</td>
               <td><span class="tag tag-paid">Frais d'inscription</span></td>
               <td>Master 100% en ligne soutenu par l'AUF, options Génie Logiciel ou Cybersécurité ; bourse AUF FOAD possible</td>
             </tr>
-            <tr data-voie="cyber">
-              <td><strong>Sycom Cybersecurity Scholarship</strong> 2026/27</td>
+            <tr data-voie="cyber" data-chance="m">
+              <td><strong>Sycom Cybersecurity Scholarship</strong> 2026/27 <span class="tag chance chance-m" title="En anglais">Possible</span></td>
               <td><span class="tag tag-voie">Cyber</span></td>
               <td>Ouvert (date non publiée)</td>
               <td><span class="tag tag-free">Bourse</span></td>
               <td>Formation + préparation certif + mentorat, ouvert à toute l'Afrique</td>
             </tr>
-            <tr data-voie="cyber">
-              <td><strong><a href="https://cybertalents.com" target="_blank">CyberTalents × Trend Micro</a></strong></td>
+            <tr data-voie="cyber" data-chance="m">
+              <td><strong><a href="https://cybertalents.com" target="_blank">CyberTalents × Trend Micro</a></strong> <span class="tag chance chance-m" title="CTF ouverts à tous ; formation en anglais">Possible</span></td>
               <td><span class="tag tag-voie">Cyber</span></td>
               <td>À vérifier</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>3 mois, 500 places Afrique + monde arabe ; CTF gratuits toute l'année</td>
             </tr>
-            <tr data-voie="cyber">
-              <td><strong><a href="https://nexzer.org" target="_blank">Nexzer Academy</a></strong></td>
+            <tr data-voie="cyber" data-chance="h">
+              <td><strong><a href="https://nexzer.org" target="_blank">Nexzer Academy</a></strong> <span class="tag chance chance-h" title="Labs gratuits en accès libre">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Cyber</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit (20+ labs)</span></td>
               <td>Labs pratiques de cybersécurité pour l'Afrique, bourse pour le plan Pro</td>
             </tr>
-            <tr data-voie="support cyber">
-              <td><strong><a href="https://www.netacad.com" target="_blank">Cisco Networking Academy</a></strong></td>
+            <tr data-voie="support cyber" data-chance="h">
+              <td><strong><a href="https://www.netacad.com" target="_blank">Cisco Networking Academy</a></strong> <span class="tag chance chance-h" title="Accès libre, en français">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Support / Réseaux</span><span class="tag tag-voie">Cyber</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Cours gratuits</span></td>
               <td>Réseaux, Linux, intro cybersécurité — en français, base pour le CCNA</td>
             </tr>
-            <tr data-voie="cloud">
-              <td><strong><a href="https://skillbuilder.aws" target="_blank">AWS Skill Builder</a></strong></td>
+            <tr data-voie="cloud" data-chance="h">
+              <td><strong><a href="https://skillbuilder.aws" target="_blank">AWS Skill Builder</a></strong> <span class="tag chance chance-h" title="Accès libre">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Cloud</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Cloud Practitioner : cours officiels gratuits, examen payant</td>
             </tr>
-            <tr data-voie="front back">
-              <td><strong><a href="https://www.freecodecamp.org" target="_blank">freeCodeCamp</a></strong></td>
+            <tr data-voie="front back" data-chance="h">
+              <td><strong><a href="https://www.freecodecamp.org" target="_blank">freeCodeCamp</a></strong> <span class="tag chance chance-h" title="Accès libre, existe en français">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Front / Mobile</span><span class="tag tag-voie">Back-end</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Certifications web, JavaScript, back-end ; tout en projets</td>
             </tr>
-            <tr data-voie="data cyber">
-              <td><strong>ALX Africa</strong></td>
+            <tr data-voie="data cyber" data-chance="m">
+              <td><strong>ALX Africa</strong> <span class="tag chance chance-m" title="Sélection sur projets, en anglais">Possible</span></td>
               <td><span class="tag tag-voie">Data & IA</span><span class="tag tag-voie">Cyber</span></td>
               <td>Vagues en jan, avr, août, nov</td>
               <td><span class="tag tag-free">Souvent gratuit (Mastercard Fdn)</span></td>
               <td>Software Engineering, Data, Cybersécurité, Applied AI (liste d'attente) ; 18-34 ans. Surveiller tech.alxafrica.com en janvier</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>Orange Digital Center</strong> (réseau Afrique)</td>
+            <tr data-voie="all" data-chance="h">
+              <td><strong>Orange Digital Center</strong> (réseau Afrique) <span class="tag chance chance-h" title="Gratuit, en français">Bonnes chances</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Prochaines sessions</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Data/IA, cyber, DevOps + certifs Coursera ; pas de centre confirmé au Tchad → contacter Orange/Moov</td>
             </tr>
-            <tr data-voie="front uiux cyber">
-              <td><strong>Force-N</strong> (Sénégal, Mastercard Fdn)</td>
+            <tr data-voie="front uiux cyber" data-chance="h">
+              <td><strong>Force-N</strong> (Sénégal, Mastercard Fdn) <span class="tag chance chance-h" title="Francophone, moins de 36 ans">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Front / Mobile</span><span class="tag tag-voie">UI/UX</span><span class="tag tag-voie">Cyber</span></td>
               <td>Prochaine session (2026 close en mai)</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Formations certifiantes en ligne, moins de 36 ans, français</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong><a href="https://www.fun-mooc.fr" target="_blank">FUN MOOC</a></strong></td>
+            <tr data-voie="all" data-chance="h">
+              <td><strong><a href="https://www.fun-mooc.fr" target="_blank">FUN MOOC</a></strong> <span class="tag chance chance-h" title="Accès libre, en français">Bonnes chances</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>MOOC universitaires français en informatique, réseaux, IA</td>
             </tr>
-            <tr data-voie="data front">
-              <td><strong>Advance Africa</strong> (Access Bank + Udacity)</td>
+            <tr data-voie="data front" data-chance="m">
+              <td><strong>Advance Africa</strong> (Access Bank + Udacity) <span class="tag chance chance-m" title="En anglais">Possible</span></td>
               <td><span class="tag tag-voie">Data & IA</span><span class="tag tag-voie">Front / Mobile</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Nanodegree Data/Dev/Analytics, 100% en ligne</td>
             </tr>
-            <tr data-voie="front uiux">
-              <td><strong>FNB App Academy</strong></td>
+            <tr data-voie="front uiux" data-chance="m">
+              <td><strong>FNB App Academy</strong> <span class="tag chance chance-m" title="En anglais">Possible</span></td>
               <td><span class="tag tag-voie">Front / Mobile</span><span class="tag tag-voie">UI/UX</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>React, UX, AI, Firebase, en ligne</td>
             </tr>
-            <tr data-voie="back">
-              <td><strong>Mono Backend Internship</strong> (Nigeria)</td>
+            <tr data-voie="back" data-chance="l">
+              <td><strong>Mono Backend Internship</strong> (Nigeria) <span class="tag chance chance-l" title="Stage payé très demandé, en anglais">Difficile pour l'instant</span></td>
               <td><span class="tag tag-voie">Back-end</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Payé</span></td>
               <td>Stage backend remote, API/fintech, pour développeurs africains</td>
             </tr>
-            <tr data-voie="uiux">
-              <td><strong>GATEWAY Program</strong> (Mastercard + CcHUB)</td>
+            <tr data-voie="uiux" data-chance="m">
+              <td><strong>GATEWAY Program</strong> (Mastercard + CcHUB) <span class="tag chance chance-m" title="En anglais">Possible</span></td>
               <td><span class="tag tag-voie">UI/UX</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">0$</span></td>
               <td>Graphic Design, UI/UX, Vidéo — formation + certif, 6 mois</td>
             </tr>
-            <tr data-voie="uiux">
-              <td><strong>Want Skills</strong> (francophone)</td>
+            <tr data-voie="uiux" data-chance="h">
+              <td><strong>Want Skills</strong> (francophone) <span class="tag chance chance-h" title="Francophone, accès libre">Bonnes chances</span></td>
               <td><span class="tag tag-voie">UI/UX</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Accès libre</span></td>
               <td>Design, motion, montage vidéo — certificat optionnel payant</td>
             </tr>
-            <tr data-voie="uiux">
-              <td><strong>PNUD Tchad — Stagiaire Photo/Vidéo</strong></td>
+            <tr data-voie="uiux" data-chance="h">
+              <td><strong>PNUD Tchad — Stagiaire Photo/Vidéo</strong> <span class="tag chance chance-h" title="Local, et tu fais déjà de la vidéo">Bonnes chances</span></td>
               <td><span class="tag tag-voie">UI/UX</span></td>
               <td>À surveiller</td>
               <td><span class="tag tag-free">Indemnité</span></td>
               <td>Stage photo/vidéo N'Djamena & Abéché, PNUD, immersion ONU</td>
             </tr>
-            <tr data-voie="data">
-              <td><strong>DataCamp DCA Scholarship</strong></td>
+            <tr data-voie="data" data-chance="m">
+              <td><strong>DataCamp DCA Scholarship</strong> <span class="tag chance chance-m" title="Sur dossier, en anglais">Possible</span></td>
               <td><span class="tag tag-voie">Data & IA</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">0$ (licence $300)</span></td>
               <td>Data Science, Python, SQL, IA — licence premium offerte</td>
             </tr>
-            <tr data-voie="data">
-              <td><strong>Nithub x DataCamp</strong></td>
+            <tr data-voie="data" data-chance="m">
+              <td><strong>Nithub x DataCamp</strong> <span class="tag chance chance-m" title="En anglais">Possible</span></td>
               <td><span class="tag tag-voie">Data & IA</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Data Science, IA, en ligne</td>
             </tr>
-            <tr data-voie="data">
-              <td><strong>Programme IA Gouvernement Tchad</strong> <span class="tag tag-td">Tchad</span></td>
+            <tr data-voie="data" data-chance="h">
+              <td><strong>Programme IA Gouvernement Tchad</strong> <span class="tag tag-td">Tchad</span> <span class="tag chance chance-h" title="Programme national pour les jeunes Tchadiens">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Data & IA</span></td>
               <td>Continue (déjà lancé)</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>2000 jeunes formés à l'IA, programme national tchadien</td>
             </tr>
-            <tr data-voie="support front">
-              <td><strong>Wenaklabs « Makers Tchad »</strong> (D-CLIC/OIF) <span class="tag tag-td">Tchad</span></td>
+            <tr data-voie="support front" data-chance="h">
+              <td><strong>Wenaklabs « Makers Tchad »</strong> (D-CLIC/OIF) <span class="tag tag-td">Tchad</span> <span class="tag chance chance-h" title="Local, en français">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Support / Réseaux</span><span class="tag tag-voie">Front / Mobile</span></td>
               <td>À contacter (2e cohorte)</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>150 jeunes, IoT, design numérique, électronique — français, présentiel N'Djamena</td>
             </tr>
-            <tr data-voie="uiux">
-              <td><strong>ONAPE + Mahrasoft Innovations</strong> <span class="tag tag-td">Tchad</span></td>
+            <tr data-voie="uiux" data-chance="h">
+              <td><strong>ONAPE + Mahrasoft Innovations</strong> <span class="tag tag-td">Tchad</span> <span class="tag chance chance-h" title="Local, en français">Bonnes chances</span></td>
               <td><span class="tag tag-voie">UI/UX</span></td>
               <td>À contacter</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>50 jeunes, design graphique, animation, 3D, dev contenu interactif — N'Djamena</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>N'Djamena Institute of Technology (NIT)</strong> <span class="tag tag-td">Tchad</span></td>
+            <tr data-voie="all" data-chance="h">
+              <td><strong>N'Djamena Institute of Technology (NIT)</strong> <span class="tag tag-td">Tchad</span> <span class="tag chance chance-h" title="Local, bourses disponibles">Bonnes chances</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Bourses disponibles</span></td>
               <td>Formations IT locales Tchad, délivre des diplômes + bourses d'études</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>Safitel Chad Scholarship</strong> <span class="tag tag-td">Tchad</span></td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong>Safitel Chad Scholarship</strong> <span class="tag tag-td">Tchad</span> <span class="tag chance chance-m" title="Réservé aux Tchadiens, sélection sur dossier">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">100%</span></td>
               <td>Bourse Tchad → Sénégal puis France, informatique/management, français</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>CNOU Tchad</strong> (bourses Algérie/Maroc) <span class="tag tag-td">Tchad</span></td>
+            <tr data-voie="all" data-chance="h">
+              <td><strong>CNOU Tchad</strong> (bourses Algérie/Maroc) <span class="tag tag-td">Tchad</span> <span class="tag chance chance-h" title="Bourses de l'État pour Tchadiens, études en français (Maroc, Algérie)">Bonnes chances</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">100%</span></td>
               <td>Bourses gouvernementales pour Tchadiens</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>Mastercard Foundation Associates</strong></td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong>Mastercard Foundation Associates</strong> <span class="tag chance chance-m" title="Francophone via Talent2Africa, 18-35 ans">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue (rolling)</td>
               <td><span class="tag tag-free">12 mois payés</span></td>
               <td>Stage payé pour jeunes Africains 18-35 ans, via Talent2Africa (francophone)</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>AU Digital & Innovation Fellowship</strong> (Éthiopie)</td>
+            <tr data-voie="all" data-chance="l">
+              <td><strong>AU Digital & Innovation Fellowship</strong> (Éthiopie) <span class="tag chance chance-l" title="Très sélectif">Difficile pour l'instant</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>À surveiller</td>
               <td><span class="tag tag-free">2 500€/mois</span></td>
               <td>Fellowship 12 mois à Addis Abeba, Union Africaine, jeunes innovateurs</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>Digital Health Africa Internship</strong></td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong>Digital Health Africa Internship</strong> <span class="tag chance chance-m" title="Tchad éligible, en anglais">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">6 mois remote</span></td>
               <td>Stage en santé digitale, 8-10h/sem, Tchad éligible, flexible</td>
             </tr>
-            <tr data-voie="front">
-              <td><strong>NiangProgrammeur</strong> (Sénégal)</td>
+            <tr data-voie="front" data-chance="h">
+              <td><strong>NiangProgrammeur</strong> (Sénégal) <span class="tag chance chance-h" title="Gratuit, en français">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Front / Mobile</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Développement web gratuit, français, communauté active Sénégal</td>
             </tr>
-            <tr data-voie="front data">
-              <td><strong>Suacode.ai</strong></td>
+            <tr data-voie="front data" data-chance="h">
+              <td><strong>Suacode.ai</strong> <span class="tag chance chance-h" title="Gratuit, en français">Bonnes chances</span></td>
               <td><span class="tag tag-voie">Front / Mobile</span><span class="tag tag-voie">Data & IA</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Code et IA sur smartphone, français/anglais, adaptatif</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>Code213</strong> (Algérie)</td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong>Code213</strong> (Algérie) <span class="tag chance chance-m" title="Surtout pour l'Algérie">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">100% gratuit</span></td>
               <td>Formations digitales certifiantes, Algérie, francophone</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>DESDAI Tech Scholarship</strong></td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong>DESDAI Tech Scholarship</strong> <span class="tag chance chance-m" title="Sur dossier">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">Gratuit</span></td>
               <td>Formation certifiante pour Africains</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>RYCM Digital Pathways</strong> (Coursera)</td>
+            <tr data-voie="all" data-chance="m">
+              <td><strong>RYCM Digital Pathways</strong> (Coursera) <span class="tag chance chance-m" title="Sur dossier, en anglais">Possible</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">0$</span></td>
               <td>Accès premium Coursera, 6 parcours, certif vérifiée</td>
             </tr>
-            <tr data-voie="all">
-              <td><strong>Coursera Financial Aid</strong></td>
+            <tr data-voie="all" data-chance="h">
+              <td><strong>Coursera Financial Aid</strong> <span class="tag chance chance-h" title="Presque toujours accordée">Bonnes chances</span></td>
               <td><span class="tag tag-all">Toutes voies</span></td>
               <td>Continue</td>
               <td><span class="tag tag-free">0$</span></td>
@@ -496,7 +543,7 @@
       </div>
 
       <p class="note">
-        <i data-lucide="zap"></i> <strong>TOP actions maintenant :</strong> <i data-lucide="triangle-alert" class="i-warn"></i> Microsoft Datacenter (18 déc !), BID (8 jan), E-JUST (10 jan), EDISS (12 jan), CMU Africa et Stipendium Hungaricum (15 jan) → <strong>préparer les dossiers pendant les fêtes</strong>.<br>
+        <i data-lucide="zap"></i> <strong>TOP actions maintenant :</strong> <i data-lucide="triangle-alert" class="i-warn"></i> s'inscrire au <strong>AICD Hackathon</strong> (6 jan), déposer la <strong>bourse BID</strong> (8 jan), se renseigner au <strong>CNOU</strong> et sur le <strong>Master SISC / UNT</strong>, et commencer l'anglais dès maintenant.<br>
         <i data-lucide="calendar"></i> <strong>À préparer dès maintenant</strong> (relevés de notes, CV Europass, lettres de recommandation, test d'anglais) : Erasmus Mundus, Türkiye Burslari, CSC Chine, GKS Corée.<br>
         <i data-lucide="triangle-alert" class="i-warn"></i> Beaucoup de dates viennent de sites relais : <strong>toujours vérifier sur le site officiel</strong> avant de postuler.
       </p>
@@ -556,8 +603,8 @@
 
       <div style="text-align:center;margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
         <a href="orientation.html" class="btn btn-primary"><i data-lucide="compass"></i> Trouver ma voie <i data-lucide="arrow-right"></i></a>
-        <a href="https://stipendiumhungaricum.hu" target="_blank" class="btn btn-primary" style="background:#ef4444"><i data-lucide="triangle-alert" class="i-warn"></i> Stipendium Hungaricum (15 jan) <i data-lucide="arrow-right"></i></a>
-        <a href="https://ejust.edu.eg/international-scholarships" target="_blank" class="btn btn-outline">E-JUST (10 jan) <i data-lucide="arrow-right"></i></a>
+        <a href="https://internshala.com/competitions/aicd-global-hackathon-2027/" target="_blank" class="btn btn-primary" style="background:#ef4444"><i data-lucide="triangle-alert" class="i-warn"></i> AICD Hackathon (6 jan) <i data-lucide="arrow-right"></i></a>
+        <a href="https://www.isdb.org/scholarships" target="_blank" class="btn btn-outline">Bourse BID (8 jan) <i data-lucide="arrow-right"></i></a>
         <a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank" class="btn btn-outline">Catalogue Erasmus Mundus <i data-lucide="arrow-right"></i></a>
         <a href="dashboard.html" class="btn btn-outline"><i data-lucide="arrow-left"></i>Dashboard</a>
       </div>
@@ -569,13 +616,18 @@
 </div>
   <script>
     // Filter rows by career path ("voie"); rows tagged "all" fit every path
+    // "Mes bonnes chances" also hides rows whose chance is not h (good) or m (possible)
+    let current = 'toutes', mine = false;
     function applyFilter(v) {
-      document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+      current = v;
+      document.querySelectorAll('#filters button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+      document.getElementById('mine').classList.toggle('on', mine);
       document.querySelectorAll('.table-wrap').forEach(wrap => {
         let shown = 0;
         wrap.querySelectorAll('tbody tr').forEach(tr => {
           const voies = tr.dataset.voie.split(' ');
-          const ok = v === 'toutes' || voies.includes(v) || voies.includes('all');
+          const okVoie = v === 'toutes' || voies.includes(v) || voies.includes('all');
+          const ok = okVoie && (!mine || tr.classList.contains('past') || ['h', 'm'].includes(tr.dataset.chance));
           tr.style.display = ok ? '' : 'none';
           if (ok) shown++;
         });
@@ -584,7 +636,10 @@
       });
     }
     document.getElementById('filters').addEventListener('click', e => {
-      if (e.target.dataset.v) applyFilter(e.target.dataset.v);
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.id === 'mine') { mine = !mine; applyFilter(current); }
+      else applyFilter(b.dataset.v);
     });
     const initial = new URLSearchParams(location.search).get('voie');
     if (initial && document.querySelector(`#filters button[data-v="${initial}"]`)) applyFilter(initial);
