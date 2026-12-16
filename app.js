@@ -16,6 +16,7 @@
       ['profil.html', 'user-round', 'Profil'],
       ['competences.html', 'zap', 'Compétences'],
       ['objectifs.html', 'target', 'Objectifs'],
+      ['projets.html', 'lightbulb', 'Projets Tchad'],
       ['plan4.html', 'clipboard-list', 'Plan PRO'],
       ['plan.html', 'calendar-range', 'Timeline']
     ] },

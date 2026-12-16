@@ -15,6 +15,7 @@ Licence obtenue à l'Université de Dschang : poursuivre en master pour passer �
 | `profil.html` | Profil personnel |
 | `competences.html` | Compétences techniques |
 | `objectifs.html` | Objectifs court/moyen/long terme |
+| `projets.html` | Idées d'applications pour résoudre des problèmes au Tchad |
 | `orientation.html` | Test d'orientation : 7 voies en informatique |
 | `plan4.html` | Plan PRO (4 étapes) |
 | `plan.html` | Timeline 2026-2027 |

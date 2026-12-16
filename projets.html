@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projets Tchad — Mbaihornom Willifred</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <style>
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 22px; }
+    .filters button {
+      background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .filters button:hover { color: var(--text-heading); border-color: var(--border-hover); }
+    .filters button.on { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .proj { display: flex; flex-direction: column; gap: 10px; }
+    .proj-top { display: flex; align-items: center; gap: 12px; }
+    .proj-top .card-icon { margin: 0; width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--lime-soft); flex-shrink: 0; }
+    .proj h3 { margin: 0; font-size: 1.02rem; }
+    .proj p { margin: 0; color: var(--text-muted); font-size: 0.86rem; line-height: 1.6; }
+    .proj p b { color: var(--text-heading); }
+    .proj .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .lvl-1 { background: #e4f4d4; color: #2f6b12; border: 1px solid #c4e3a6; }
+    .lvl-2 { background: #fdf3d8; color: #8a6410; border: 1px solid #f0dca0; }
+    .lvl-3 { background: #fdebe1; color: #b5501f; border: 1px solid #f6cdb5; }
+    .stack { background: var(--bg); color: var(--text-muted); border: 1px solid var(--border-hover); }
+    .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .rules div { color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; }
+    .rules b { display: block; color: var(--text-heading); margin-bottom: 2px; }
+    ol.steps { color: var(--text-muted); font-size: 0.88rem; line-height: 1.9; padding-left: 20px; margin: 10px 0 0; }
+    ol.steps b { color: var(--text-heading); }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+  <aside class="side" id="side"></aside>
+  <main>
+  <div class="topbar"></div>
+  <div class="head"><div><h2>Projets pour le Tchad</h2><p>Des idées d'applications qui résolvent de vrais problèmes, adaptées à mon niveau, pour mon portfolio et les hackathons</p></div></div>
+
+  <section>
+    <div class="container">
+
+      <div class="card" style="margin-bottom:36px">
+        <strong style="color:var(--text-heading)"><i data-lucide="map-pin"></i> 5 règles pour une app qui marche au Tchad</strong>
+        <div class="rules">
+          <div><b>Hors-ligne d'abord</b>La connexion coupe souvent : l'app doit fonctionner sans internet et se synchroniser après.</div>
+          <div><b>Léger</b>Penser aux téléphones Android d'entrée de gamme : petite taille, peu de mémoire, pas d'animations lourdes.</div>
+          <div><b>Français + arabe</b>Prévoir les deux langues dès le début, et des icônes pour ceux qui lisent peu.</div>
+          <div><b>SMS et mobile money</b>Airtel Money et Moov Money plutôt que la carte bancaire ; un SMS touche aussi ceux qui n'ont pas de smartphone.</div>
+          <div><b>Partir du terrain</b>Parler à 5 vrais utilisateurs (boutiquiers, étudiants, parents) avant de coder.</div>
+        </div>
+      </div>
+
+      <span class="section-label">Idées</span>
+      <h2>Applications à construire</h2>
+      <div class="filters" id="filters">
+        <button data-lvl="tous" class="on">Tous</button>
+        <button data-lvl="1">Débutant</button>
+        <button data-lvl="2">Intermédiaire</button>
+        <button data-lvl="3">Avancé</button>
+      </div>
+
+      <div class="grid-3" id="projects">
+
+        <div class="card proj" data-lvl="1">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="notebook-pen"></i></div><h3>Carnet de crédit des boutiques</h3></div>
+          <p><b>Problème :</b> les boutiquiers notent les dettes des clients dans un cahier, qui se perd ou crée des disputes.</p>
+          <p><b>Solution :</b> un carnet numérique hors-ligne : client, montant, date, rappel par SMS au client, total dû par personne.</p>
+          <p><b>Première version :</b> ajouter un client, une dette, un remboursement ; voir le total. Rien d'autre.</p>
+          <div class="tags"><span class="tag lvl-1">Débutant</span><span class="tag stack">Flutter</span><span class="tag stack">SQLite</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="1">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="pill"></i></div><h3>Pharmacies de garde</h3></div>
+          <p><b>Problème :</b> la nuit ou le dimanche, on ne sait pas quelle pharmacie est ouverte à N'Djamena.</p>
+          <p><b>Solution :</b> la liste des pharmacies de garde de la semaine, par quartier, avec téléphone et itinéraire.</p>
+          <p><b>Première version :</b> un site web simple que tu mets à jour chaque semaine, partagé sur WhatsApp.</p>
+          <div class="tags"><span class="tag lvl-1">Débutant</span><span class="tag stack">HTML/CSS/JS</span><span class="tag stack">PWA</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="1">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="book-open-check"></i></div><h3>Révisions du bac hors-ligne</h3></div>
+          <p><b>Problème :</b> beaucoup d'élèves n'ont ni livres ni connexion pour réviser le bac tchadien.</p>
+          <p><b>Solution :</b> annales et quiz par matière et par série, qui marchent sans internet, avec suivi des progrès.</p>
+          <p><b>Première version :</b> une matière, 50 questions, un score. Faire tester par une classe.</p>
+          <div class="tags"><span class="tag lvl-1">Débutant</span><span class="tag stack">Flutter</span><span class="tag stack">JSON local</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="1">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="shopping-basket"></i></div><h3>Prix du marché</h3></div>
+          <p><b>Problème :</b> les prix du mil, du riz, du sucre ou de l'huile changent d'un marché à l'autre et d'une semaine à l'autre.</p>
+          <p><b>Solution :</b> les utilisateurs signalent les prix qu'ils voient ; l'app montre le prix moyen par marché et son évolution.</p>
+          <p><b>Première version :</b> 10 produits, 3 marchés de N'Djamena, un graphique.</p>
+          <div class="tags"><span class="tag lvl-1">Débutant</span><span class="tag stack">PHP</span><span class="tag stack">MySQL</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="2">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="users-round"></i></div><h3>Tontine transparente</h3></div>
+          <p><b>Problème :</b> dans les tontines et caisses de groupe, on se dispute sur qui a cotisé et à qui c'est le tour.</p>
+          <p><b>Solution :</b> membres, calendrier des tours, cotisations enregistrées, rappels, historique visible par tous.</p>
+          <p><b>Ensuite :</b> paiement par Airtel Money ou Moov Money. Très bon projet back-end pour ton portfolio.</p>
+          <div class="tags"><span class="tag lvl-2">Intermédiaire</span><span class="tag stack">API REST</span><span class="tag stack">Flutter</span><span class="tag stack">PostgreSQL</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="2">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="zap-off"></i></div><h3>Carte des coupures d'électricité</h3></div>
+          <p><b>Problème :</b> les délestages sont fréquents et on ne sait pas quand le courant reviendra dans son quartier.</p>
+          <p><b>Solution :</b> les habitants signalent coupure et retour du courant ; l'app affiche une carte en direct et l'historique par quartier.</p>
+          <p><b>Première version :</b> un bouton « coupure / courant revenu » et une carte OpenStreetMap.</p>
+          <div class="tags"><span class="tag lvl-2">Intermédiaire</span><span class="tag stack">Firebase</span><span class="tag stack">Leaflet</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="2">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="briefcase-business"></i></div><h3>Emplois et stages au Tchad</h3></div>
+          <p><b>Problème :</b> les offres sont dispersées sur Facebook, WhatsApp et des affiches ; les jeunes les ratent.</p>
+          <p><b>Solution :</b> les employeurs publient eux-mêmes leurs offres ; les candidats filtrent par ville et domaine et reçoivent une alerte.</p>
+          <p><b>Lien :</b> prolonge ta page <a href="emplois.html">Emplois Tchad</a>.</p>
+          <div class="tags"><span class="tag lvl-2">Intermédiaire</span><span class="tag stack">Laravel ou Node</span><span class="tag stack">MySQL</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="2">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="bot"></i></div><h3>Assistant pour les démarches</h3></div>
+          <p><b>Problème :</b> on ne sait pas quels papiers apporter pour une carte d'identité, un passeport, un casier ou une inscription.</p>
+          <p><b>Solution :</b> un agent IA qui répond en français (et en arabe) à partir d'une liste de démarches que tu as vérifiées toi-même.</p>
+          <p><b>Idéal pour :</b> le <a href="urgent.html">AICD Hackathon</a> (catégorie App + Agent, inscription avant le 6 janvier).</p>
+          <div class="tags"><span class="tag lvl-2">Intermédiaire</span><span class="tag stack">Python</span><span class="tag stack">API d'IA</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="3">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="waves"></i></div><h3>Alerte inondations</h3></div>
+          <p><b>Problème :</b> à la saison des pluies, des quartiers de N'Djamena et des villes au bord du Chari et du Logone sont inondés.</p>
+          <p><b>Solution :</b> signalement des zones inondées avec photo, carte des routes coupées, alertes par SMS aux habitants inscrits.</p>
+          <p><b>Partenaires possibles :</b> Croix-Rouge du Tchad, mairies d'arrondissement.</p>
+          <div class="tags"><span class="tag lvl-3">Avancé</span><span class="tag stack">Flutter</span><span class="tag stack">SMS</span><span class="tag stack">Cartes</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="3">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="bus"></i></div><h3>Réservation de bus interurbains</h3></div>
+          <p><b>Problème :</b> pour aller à Moundou, Abéché ou Sarh, il faut se déplacer à la gare pour réserver, sans savoir s'il reste des places.</p>
+          <p><b>Solution :</b> les agences publient leurs départs ; on réserve une place et on paie par mobile money ; billet par SMS.</p>
+          <p><b>Difficulté :</b> convaincre une première agence. Commencer avec une seule.</p>
+          <div class="tags"><span class="tag lvl-3">Avancé</span><span class="tag stack">Back-end</span><span class="tag stack">Mobile money</span></div>
+        </div>
+
+        <div class="card proj" data-lvl="3">
+          <div class="proj-top"><div class="card-icon"><i data-lucide="sprout"></i></div><h3>Carnet de l'éleveur</h3></div>
+          <p><b>Problème :</b> les éleveurs suivent mal les vaccinations et la santé du troupeau ; l'élevage fait vivre une grande partie du pays.</p>
+          <p><b>Solution :</b> fiche par animal ou par troupeau, calendrier de vaccination, rappels par SMS, fonctionne en zone sans réseau.</p>
+          <p><b>Partenaires possibles :</b> vétérinaires, ONG agricoles, projets de la FAO.</p>
+          <div class="tags"><span class="tag lvl-3">Avancé</span><span class="tag stack">Hors-ligne</span><span class="tag stack">USSD/SMS</span></div>
+        </div>
+
+      </div>
+
+      <div class="card" style="margin-top:36px">
+        <strong style="color:var(--text-heading)"><i data-lucide="footprints"></i> Par où commencer</strong>
+        <ol class="steps">
+          <li><b>Choisis un seul projet débutant</b> (le carnet de crédit ou les pharmacies de garde) et termine-le en 4 à 6 semaines.</li>
+          <li><b>Mets-le en ligne</b> et fais-le utiliser par 10 vraies personnes : c'est ce qui impressionne un jury de bourse ou un employeur.</li>
+          <li><b>Publie le code sur GitHub</b> avec un README clair (problème, captures d'écran, comment l'installer), en français et en anglais simple.</li>
+          <li><b>Présente l'assistant démarches au AICD Hackathon</b> : c'est l'occasion de construire un projet intermédiaire en équipe.</li>
+          <li><b>Ensuite seulement</b>, passe à un projet intermédiaire (tontine ou emplois) et cherche un financement sur la page <a href="grants.html">Grants</a>.</li>
+        </ol>
+      </div>
+
+      <div style="text-align:center;margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="urgent.html" class="btn btn-primary">Voir les opportunités <i data-lucide="arrow-right"></i></a>
+        <a href="dashboard.html" class="btn btn-outline"><i data-lucide="arrow-left"></i>Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">&copy; 2026 Mbaihornom Willifred — Plan de Carrière Pro.</footer>
+  </main>
+</div>
+  <script>
+    // Filter project cards by difficulty level
+    document.getElementById('filters').addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelectorAll('#projects .proj').forEach(c => {
+        c.style.display = b.dataset.lvl === 'tous' || c.dataset.lvl === b.dataset.lvl ? '' : 'none';
+      });
+    });
+  </script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
