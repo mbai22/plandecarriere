@@ -42,6 +42,17 @@ Les icônes viennent de [Lucide](https://lucide.dev), chargé depuis unpkg.
 
 Hébergé sur GitHub Pages. Site statique en HTML/CSS/JS, sans étape de build.
 
+## 📱 Application installable
+
+Le site est une PWA : on peut l'installer comme une application et il marche hors-ligne.
+
+- **Android (Chrome)** : menu ⋮ → « Installer l'application » (ou bouton « Installer l'app » en haut des pages)
+- **iPhone (Safari)** : bouton Partager → « Sur l'écran d'accueil »
+- **PC (Chrome / Edge)** : icône d'installation dans la barre d'adresse
+
+Fichiers : `manifest.webmanifest` (nom, couleurs, icônes), `sw.js` (cache hors-ligne), `assets/icons/`.
+Les pages se mettent à jour toutes seules quand on est en ligne. Après avoir modifié `dashboard.css` ou `app.js`, changer `VERSION` dans `sw.js` pour que les téléphones prennent la nouvelle version. Une nouvelle page doit aussi être ajoutée à la liste `PAGES` de `sw.js`.
+
 ## 📬 Contact
 
 - **Nom** : Mbaihornom Willifred

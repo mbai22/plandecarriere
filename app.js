@@ -55,7 +55,28 @@
         <a href="orientation.html" class="btn">Faire le test <i data-lucide="plus-circle"></i></a>`;
     }
     topbar.insertAdjacentHTML('afterbegin', '<button class="menu-btn" aria-label="Menu"><i data-lucide="menu"></i></button>');
+    topbar.insertAdjacentHTML('beforeend', '<button class="btn dark install-btn" hidden><i data-lucide="download"></i> Installer l\'app</button>');
   }
+
+  // Installable app: offline cache + an "Installer l'app" button where the browser allows it
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  let installPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    installPrompt = e;
+    document.querySelectorAll('.install-btn').forEach(b => { b.hidden = false; });
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    document.querySelectorAll('.install-btn').forEach(b => { b.hidden = true; });
+  });
+  document.addEventListener('click', async e => {
+    if (!e.target.closest('.install-btn') || !installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    document.querySelectorAll('.install-btn').forEach(b => { b.hidden = true; });
+  });
 
   // Page title gets the same icon as its menu entry
   const title = document.querySelector('.head h2');
