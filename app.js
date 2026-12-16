@@ -14,6 +14,7 @@
     ] },
     { title: 'MON PARCOURS', items: [
       ['profil.html', 'user-round', 'Profil'],
+      ['cv.html', 'file-user', 'Mon CV'],
       ['competences.html', 'zap', 'Compétences'],
       ['objectifs.html', 'target', 'Objectifs'],
       ['projets.html', 'lightbulb', 'Projets Tchad'],

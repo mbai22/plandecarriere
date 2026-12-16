@@ -13,6 +13,7 @@ Licence obtenue à l'Université de Dschang : poursuivre en master pour passer �
 | `index.html` | Page vitrine « Ma carrière » avec bouton de connexion au dashboard |
 | `dashboard.html` | Dashboard : deadlines, suivi des candidatures, compétences |
 | `profil.html` | Profil personnel |
+| `cv.html` | CV imprimable en deux versions (emploi / master), export PDF |
 | `competences.html` | Compétences techniques |
 | `objectifs.html` | Objectifs court/moyen/long terme |
 | `projets.html` | Idées d'applications pour résoudre des problèmes au Tchad |
