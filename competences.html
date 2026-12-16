@@ -18,6 +18,14 @@
     .skill-bar .info span:last-child { color: var(--accent); font-weight: 600; }
     .skill-bar .track { height: 7px; background: var(--bg); border-radius: 4px; overflow: hidden; }
     .skill-bar .fill { height: 100%; border-radius: 4px; background: var(--gradient); width: 0; transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    h2.sub { font-size: 1.3rem; margin: 48px 0 6px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 22px; }
+    .courses { list-style: none; padding: 0; margin: 10px 0 0; }
+    .courses li { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.86rem; padding: 5px 0; }
+    .courses li .lucide { width: 16px; height: 16px; flex-shrink: 0; }
+    .courses li small { color: var(--text-dim); margin-left: auto; white-space: nowrap; }
+    .tag-all { background: var(--bg); color: var(--text-muted); border: 1px dashed var(--border-hover); }
+    .note { color: var(--text-muted); font-size: 0.85rem; line-height: 1.7; }
   </style>
 </head>
 <body>
@@ -70,6 +78,72 @@
           <div class="track"><div class="fill" data-w="35"></div></div>
         </div>
       </div>
+
+      <h2 class="sub"><i data-lucide="graduation-cap"></i> Mes formations Udemy</h2>
+      <p class="note">Mis à jour le 16 décembre 2026. Tous les cours terminés sont en anglais : je comprends bien l'anglais à l'écoute et à la lecture.</p>
+      <div class="stats">
+        <span class="tag tag-done"><i data-lucide="circle-check" class="i-ok"></i> 14 certificats obtenus</span>
+        <span class="tag tag-paid">10 presque terminés (89 % et plus)</span>
+        <span class="tag tag-all">238 cours inscrits</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3><i data-lucide="code-xml"></i> Développement web</h3>
+          <ul class="courses">
+            <li><i data-lucide="circle-check" class="i-ok"></i> The Complete JavaScript Course: From Zero to Expert</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> JavaScript For Beginners Complete Course</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> HTML: The Complete Guide to HTML for Beginners</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> Mastering HTML5 and CSS3 (Part 1 - Beginner)</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> Mastering HTML5 and CSS3 (Part 2 - Intermediate)</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> Complete Guide in HTML & CSS: Build Responsive Website</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> CSS Complete Course For Beginners</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> CSS Crash Course For Beginners</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i data-lucide="pen-tool"></i> Design UI/UX</h3>
+          <ul class="courses">
+            <li><i data-lucide="circle-check" class="i-ok"></i> Learn Figma: UI/UX Design Masterclass</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> Essentials User Experience Design: Adobe XD UI/UX</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> Web Design Course For Beginner to Advanced</li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> Adobe Photoshop CC: Beginner to Advanced</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><i data-lucide="clapperboard"></i> Vidéo et électronique</h3>
+          <ul class="courses">
+            <li><i data-lucide="circle-check" class="i-ok"></i> Complete Video Editing BootCamp <small>16 h</small></li>
+            <li><i data-lucide="circle-check" class="i-ok"></i> Complete Arduino Course For Beginners <small>7 h</small></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="sub"><i data-lucide="hourglass"></i> Presque terminés : à finir en priorité</h2>
+      <p class="note">Quelques minutes par cours suffisent pour obtenir 10 certificats de plus.</p>
+      <div style="max-width:600px;margin-top:16px">
+        <div class="skill-bar"><div class="info"><span>Video Editing Course Premiere Pro: 18 Projects</span><span>98%</span></div><div class="track"><div class="fill" data-w="98"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Adobe Illustrator Course For Beginner</span><span>97%</span></div><div class="track"><div class="fill" data-w="97"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Graphics Design and Video Editing Course</span><span>97%</span></div><div class="track"><div class="fill" data-w="97"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>The Beginner's Guide to Adobe Premiere Pro</span><span>95%</span></div><div class="track"><div class="fill" data-w="95"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Adobe Premiere Pro CC Video Editing For Beginners</span><span>95%</span></div><div class="track"><div class="fill" data-w="95"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Figma AI Workflow: From Vision to Version</span><span>94%</span></div><div class="track"><div class="fill" data-w="94"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>How To Edit Viral Shorts In CapCut</span><span>91%</span></div><div class="track"><div class="fill" data-w="91"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Essential Lightroom Course</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Advanced Professional Photoshop Course</span><span>90%</span></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>UI/UX Design Masterclass with Adobe XD</span><span>89%</span></div><div class="track"><div class="fill" data-w="89"></div></div></div>
+      </div>
+
+      <h2 class="sub"><i data-lucide="crosshair"></i> Prochains cours pour mon objectif génie logiciel</h2>
+      <p class="note">Déjà commencés et liés à mon plan : en finir 2 ou 3 avant d'en commencer d'autres.</p>
+      <div style="max-width:600px;margin-top:16px">
+        <div class="skill-bar"><div class="info"><span>JavaScript Master Course: Beginner to Expert</span><span>60%</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Cours complet : Microservices Spring Boot (FR)</span><span>15%</span></div><div class="track"><div class="fill" data-w="15"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Flutter Masterclass: App Development</span><span>10%</span></div><div class="track"><div class="fill" data-w="10"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>Python Programming for Beginners</span><span>7%</span></div><div class="track"><div class="fill" data-w="7"></div></div></div>
+        <div class="skill-bar"><div class="info"><span>SQL for Developers: MySQL for everyone</span><span>5%</span></div><div class="track"><div class="fill" data-w="5"></div></div></div>
+      </div>
+
       <div style="text-align:center;margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
         <a href="plan4.html" class="btn btn-primary">Voir le Plan PRO <i data-lucide="arrow-right"></i></a>
         <a href="dashboard.html" class="btn btn-outline"><i data-lucide="arrow-left"></i>Dashboard</a>
