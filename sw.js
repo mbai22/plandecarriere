@@ -1,6 +1,6 @@
 // Service worker: makes the site installable and usable offline.
 // Bump VERSION whenever pages change so phones pick up the new files.
-const VERSION = 'v3-2026-12-17';
+const VERSION = 'v4-2026-12-17';
 const CACHE = `carriere-${VERSION}`;
 
 const PAGES = [
