@@ -1,16 +1,16 @@
 // Service worker: makes the site installable and usable offline.
 // Bump VERSION whenever pages change so phones pick up the new files.
-const VERSION = 'v9-2026-12-24';
+const VERSION = 'v10-2026-12-26';
 const CACHE = `carriere-${VERSION}`;
 
 const PAGES = [
   'index.html', 'dashboard.html', 'orientation.html', 'urgent.html', 'emplois.html', 'bourses.html',
   'masters.html', 'grants.html', 'ecoles.html', 'freelance.html', 'profil.html', 'competences.html',
   'objectifs.html', 'projets.html', 'plan4.html', 'plan.html', 'plateformes.html', 'certifications.html',
-  'ressources.html', 'cv.html'
+  'ressources.html', 'cv.html', 'prospection.html'
 ];
 const PRECACHE = [
-  './', ...PAGES, 'dashboard.css', 'app.js', 'manifest.webmanifest',
+  './', ...PAGES, 'dashboard.css', 'app.js', 'prospects.enc.json', 'manifest.webmanifest',
   'assets/profil.webp', 'assets/cv-photo.jpg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
   'assets/certificats/saylor-cs302-software-engineering.pdf',
   'https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js'

@@ -10,7 +10,8 @@
       ['masters.html', 'graduation-cap', 'Masters'],
       ['grants.html', 'hand-coins', 'Grants'],
       ['ecoles.html', 'school', 'Écoles gratuites'],
-      ['freelance.html', 'briefcase', 'Freelance']
+      ['freelance.html', 'briefcase', 'Freelance'],
+      ['prospection.html', 'handshake', 'Prospection']
     ] },
     { title: 'MON PARCOURS', items: [
       ['profil.html', 'user-round', 'Profil'],

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Prospection — Mbaihornom Willifred</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1f5c45" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <style>
+    [hidden] { display: none !important; }
+    .unlock { max-width: 420px; }
+    .unlock label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .unlock .row { display: flex; gap: 8px; }
+    .unlock input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--panel); border: 1px solid var(--border-hover); border-radius: 10px; padding: 9px 12px; min-height: 42px; }
+    .unlock p { color: #b5501f; font-size: 0.84rem; margin-top: 10px; min-height: 1.5em; }
+    .totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .total { background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .total b { display: block; font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .total span { color: var(--muted); font-size: 0.8rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filters select, .state select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--border-hover); border-radius: 10px; padding: 9px 12px; min-height: 42px; }
+    .filters select { flex: 1 1 180px; min-width: 0; }
+    .week { font-size: 1rem; margin: 26px 0 12px; }
+    .week small { color: var(--muted); font-weight: 500; font-size: 0.84rem; }
+    .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+    .lead { display: flex; flex-direction: column; gap: 10px; }
+    .lead h3 { font-size: 1rem; line-height: 1.35; }
+    .lead .meta { color: var(--muted); font-size: 0.82rem; }
+    .lead .meta a { color: var(--green); font-weight: 600; white-space: nowrap; }
+    .lead .offer { font-size: 0.84rem; }
+    .lead .check { background: #fdf3dc; color: #7a4f08; border-radius: 10px; padding: 8px 12px; font-size: 0.8rem; overflow-wrap: anywhere; }
+    .lead textarea { width: 100%; min-height: 190px; resize: vertical; font: inherit; font-size: 0.86rem; color: var(--ink); background: var(--panel); border: 1px solid var(--border-hover); border-radius: 12px; padding: 12px; }
+    .acts { display: flex; gap: 8px; margin-top: auto; }
+    .acts .btn { min-height: 42px; }
+    .acts .wa { flex: 1; background: var(--green); color: #fff; border-color: var(--green); }
+    .state { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    .lead.closed { opacity: .6; }
+    .late { color: #b5501f; font-weight: 600; }
+    .empty { color: var(--muted); padding: 24px 0; }
+    .note { color: var(--muted); font-size: 0.84rem; margin-top: 14px; }
+    .say dt { font-weight: 600; margin-top: 14px; }
+    .say dd { color: var(--muted); margin: 2px 0 0; max-width: 75ch; }
+    :is(select, textarea, input, .btn, .lead a):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    @media (max-width: 600px) { .totals { grid-template-columns: repeat(2, 1fr); } .filters select, .state select, .lead textarea { font-size: 16px; } }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+  <aside class="side" id="side"></aside>
+  <main>
+  <div class="topbar"></div>
+  <div class="head"><div><h2>Prospection janvier 2027</h2><p>2 clients par jour du lundi au vendredi, du 4 au 29 janvier</p></div></div>
+
+  <section id="lock">
+    <div class="container">
+      <form class="unlock" id="unlock">
+        <label for="code">Code d'accès</label>
+        <div class="row">
+          <input type="password" id="code" autocomplete="current-password" required />
+          <button class="btn btn-primary" type="submit">Ouvrir</button>
+        </div>
+        <p id="lock-msg" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="content" hidden>
+    <div class="container">
+      <div class="totals" id="totals"></div>
+      <div class="filters">
+        <select id="f-week" aria-label="Semaine"></select>
+        <select id="f-sector" aria-label="Secteur"></select>
+        <select id="f-status" aria-label="Statut"></select>
+      </div>
+      <p class="note">Le bouton WhatsApp ouvre la discussion avec le message déjà écrit : relis-le, puis appuie sur envoyer. Tes statuts restent sur cet appareil.</p>
+      <div id="leads"></div>
+    </div>
+  </section>
+
+  <section id="say" hidden>
+    <div class="container say">
+      <h2>Quoi répondre</h2>
+      <dl id="replies"></dl>
+    </div>
+  </section>
+
+  <footer class="foot">&copy; 2026 Mbaihornom Willifred — Plan de Carrière Pro.</footer>
+  </main>
+</div>
+  <script>
+    let DATA, PROSPECTS = [];
+    const KEY = 'prospection-2027';
+    const STATUSES = ['À contacter', 'Contacté', 'Relancé', 'Intéressé', 'Devis envoyé', 'Client', 'Pas intéressé', 'Numéro faux'];
+    const CLOSED = ['Pas intéressé', 'Numéro faux'];
+    const FOLLOW_UP_DAYS = 4;
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+    const $ = id => document.getElementById(id);
+    const stateOf = p => saved[p.id] || { status: STATUSES[0] };
+    const dayText = iso => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const followUpDay = s => { const d = new Date(s.date + 'T12:00:00'); d.setDate(d.getDate() + FOLLOW_UP_DAYS); return isoDay(d); };
+    const isDue = p => { const s = stateOf(p); return s.status === 'Contacté' && !!s.date && followUpDay(s) <= isoDay(new Date()); };
+    const firstMessage = p => `${DATA.intro}\n\n${p.msg}\n\n${DATA.outro}`;
+    const followUp = p => DATA.followUp.replace('{sujet}', p.topic);
+    const messageFor = p => stateOf(p).status === 'Contacté' ? followUp(p) : firstMessage(p);
+
+    function save(p, status) {
+      const old = stateOf(p);
+      const date = status === STATUSES[0] ? undefined : status === 'Contacté' || !old.date ? isoDay(new Date()) : old.date;
+      saved[p.id] = { status, date };
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    }
+
+    function card(p) {
+      const s = stateOf(p), tel = '+235 ' + p.tel.match(/../g).join(' ');
+      const when = s.status === 'Contacté' && s.date
+        ? `<span class="${isDue(p) ? 'late' : ''}">Relance : ${dayText(followUpDay(s))}</span>`
+        : `<span>${s.status === STATUSES[0] ? 'Prévu ' + dayText(p.day) : ''}</span>`;
+      return `<article class="card lead${CLOSED.includes(s.status) ? ' closed' : ''}" data-id="${p.id}">
+        <h3>${p.name}</h3>
+        <p class="meta">${p.job} · ${p.place}<br><a href="tel:+235${p.tel}">${tel}</a> · ${p.wa ? 'WhatsApp confirmé' : 'WhatsApp à vérifier'} · vu sur ${p.source}</p>
+        <p class="offer"><strong>À proposer :</strong> ${p.offer}</p>
+        ${p.check ? `<p class="check">${p.check}</p>` : ''}
+        <textarea aria-label="Message pour ${p.name}">${messageFor(p)}</textarea>
+        <div class="acts">
+          <a class="btn wa" target="_blank" rel="noopener" href="#"><i data-lucide="message-circle"></i>${s.status === 'Contacté' ? 'Relancer' : 'Envoyer sur WhatsApp'}</a>
+          <button class="btn copy" type="button">Copier</button>
+        </div>
+        <div class="state">${when}<select aria-label="Statut de ${p.name}">${STATUSES.map(x => `<option${x === s.status ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
+      </article>`;
+    }
+
+    function render() {
+      const count = f => PROSPECTS.filter(f).length, status = p => stateOf(p).status;
+      $('totals').innerHTML = [
+        [count(p => status(p) === STATUSES[0]), 'à contacter'],
+        [count(isDue), 'à relancer maintenant'],
+        [count(p => ['Intéressé', 'Devis envoyé'].includes(status(p))), 'intéressés'],
+        [count(p => status(p) === 'Client'), 'clients']
+      ].map(([n, label]) => `<div class="total"><b>${n}</b><span>${label}</span></div>`).join('');
+
+      const w = $('f-week').value, sec = $('f-sector').value, st = $('f-status').value;
+      const shown = PROSPECTS.filter(p => (!w || p.week === +w) && (!sec || p.sector === sec) && (!st || (st === 'due' ? isDue(p) : status(p) === st)));
+      $('leads').innerHTML = shown.length ? [1, 2, 3, 4].map(k => {
+        const group = shown.filter(p => p.week === k);
+        return group.length ? `<h3 class="week">Semaine ${k} <small>à partir du ${dayText(PROSPECTS.find(p => p.week === k).day)}</small></h3><div class="list">${group.map(card).join('')}</div>` : '';
+      }).join('') : '<p class="empty">Aucun client avec ces filtres.</p>';
+      if (window.renderIcons) renderIcons();
+    }
+
+    const options = list => list.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+    function openList(data) {
+      DATA = data;
+      PROSPECTS = data.prospects;
+      $('f-week').innerHTML = options([['', 'Toutes les semaines'], ...[1, 2, 3, 4].map(k => [k, 'Semaine ' + k])]);
+      $('f-sector').innerHTML = options([['', 'Tous les secteurs'], ...[...new Set(PROSPECTS.map(p => p.sector))].sort().map(x => [x.replace('&', '&amp;'), x.replace('&', '&amp;')])]);
+      $('f-status').innerHTML = options([['', 'Tous les statuts'], ['due', 'À relancer maintenant'], ...STATUSES.map(x => [x, x])]);
+      $('replies').innerHTML = data.replies.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('');
+      $('lock').hidden = true;
+      $('content').hidden = $('say').hidden = false;
+      render();
+    }
+    document.querySelector('.filters').addEventListener('change', render);
+
+    const leads = $('leads');
+    const find = el => PROSPECTS.find(p => p.id === el.closest('.lead').dataset.id);
+    leads.addEventListener('change', e => { if (e.target.matches('.state select')) save(find(e.target), e.target.value); });
+    leads.addEventListener('click', async e => {
+      const wa = e.target.closest('.wa'), copy = e.target.closest('.copy');
+      if (!wa && !copy) return;
+      const text = e.target.closest('.lead').querySelector('textarea').value;
+      if (wa) {
+        // The link takes the text as edited on the page; the status changes once WhatsApp has opened
+        const p = find(wa), status = stateOf(p).status;
+        wa.href = `https://wa.me/235${p.tel}?text=${encodeURIComponent(text)}`;
+        if (status === STATUSES[0]) setTimeout(() => save(p, 'Contacté'), 500);
+        else if (status === 'Contacté') setTimeout(() => save(p, 'Relancé'), 500);
+      } else {
+        try { await navigator.clipboard.writeText(text); copy.textContent = 'Copié'; }
+        catch (err) { e.target.closest('.lead').querySelector('textarea').select(); copy.textContent = 'Sélectionné'; }
+        setTimeout(() => { copy.textContent = 'Copier'; }, 1500);
+      }
+    });
+
+    // The list is stored encrypted (AES-GCM, key derived from the code with PBKDF2).
+    // The derived key stays in sessionStorage so coming back from WhatsApp does not ask again.
+    const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const loadFile = () => fetch('prospects.enc.json').then(r => { if (!r.ok) throw new Error('missing'); return r.json(); });
+    async function decrypt(file, raw) {
+      const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(file.iv) }, key, bytes(file.data));
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+    $('unlock').addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = $('lock-msg');
+      msg.textContent = 'Ouverture…';
+      let file;
+      try { file = await loadFile(); } catch (err) { msg.textContent = 'Liste introuvable. Vérifie ta connexion et recharge la page.'; return; }
+      try {
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('code').value.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+        const raw = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(file.salt), iterations: file.iterations }, base, 256));
+        const data = await decrypt(file, raw);
+        try { sessionStorage.setItem(KEY + '-key', btoa(String.fromCharCode(...raw))); } catch (err) {}
+        $('code').value = msg.textContent = '';
+        openList(data);
+      } catch (err) { msg.textContent = 'Code incorrect.'; }
+    });
+    (async () => {
+      const kept = sessionStorage.getItem(KEY + '-key');
+      if (kept) try { openList(await decrypt(await loadFile(), bytes(kept))); } catch (err) { sessionStorage.removeItem(KEY + '-key'); }
+    })();
+  </script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
