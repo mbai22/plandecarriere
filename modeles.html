@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mes modèles — Mbaihornom Willifred</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1f5c45" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <style>
+    .group { margin-bottom: 30px; }
+    .group h3 { font-size: 1.05rem; margin-bottom: 12px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+    .shot { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 12px; display: grid; gap: 10px; align-content: start; }
+    .shot .open { border: 0; padding: 0; background: none; cursor: zoom-in; display: block; }
+    .shot img { width: 100%; height: 280px; object-fit: contain; display: block; border-radius: 10px; }
+    .shot .btn { min-height: 44px; justify-content: center; }
+    .shot :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; margin: 0; background: #0d1411; }
+    .viewer img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-out; }
+    .viewer button { position: fixed; top: 14px; right: 14px; min-height: 44px; }
+    @media (max-width: 600px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .shot { padding: 8px; } .shot img { height: 210px; } .shot .btn { padding-inline: 8px; } }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+  <aside class="side" id="side"></aside>
+  <main>
+  <div class="topbar"></div>
+  <div class="head"><div><h2>Mes modèles</h2><p>Touche une image pour la montrer en grand au client, ou partage-la sur WhatsApp</p></div></div>
+  <div id="groups"></div>
+  <footer class="foot">&copy; 2026 Mbaihornom Willifred — Plan de Carrière Pro.</footer>
+  </main>
+</div>
+  <dialog class="viewer" id="viewer" aria-label="Modèle en grand"><img alt="" /><button class="btn" type="button">Fermer</button></dialog>
+  <script>
+    const pack = (name, key) => [name, [['Affiche', key + '-affiche'], ['Calendrier', key + '-calendrier'], ['Statut WhatsApp', key + '-whatsapp']]];
+    const GROUPS = [
+      ['Mes 3 packs', [['Publication', 'packs-publication'], ['Statut WhatsApp', 'packs-statut-whatsapp']]],
+      pack('Pack Ramadan : restaurant', 'restaurant'), pack('Pack Ramadan : boutique', 'boutique'), pack('Pack Ramadan : cosmétique', 'cosmetique')
+    ];
+    const viewer = document.getElementById('viewer'), big = viewer.querySelector('img');
+    // Not lazy-loaded: one visit stores every image for offline use on the field
+    document.getElementById('groups').innerHTML = GROUPS.map(([title, shots]) => `<section class="group"><h3>${title}</h3><div class="shots">${shots.map(([label, file]) => `
+      <div class="shot"><button class="open" type="button"><img src="assets/modeles/${file}.png" alt="${title}, ${label}" /></button>
+      <b>${label}</b><a class="btn" href="assets/modeles/${file}.png" download="willydev-${file}.png">Partager</a></div>`).join('')}</div></section>`).join('');
+
+    document.getElementById('groups').addEventListener('click', async e => {
+      const open = e.target.closest('.open'), share = e.target.closest('a');
+      if (open) {
+        const img = open.querySelector('img');
+        big.src = img.src; big.alt = img.alt;
+        viewer.showModal();
+      } else if (share && navigator.canShare) {
+        // Without file sharing (most computers) the link simply downloads the image
+        e.preventDefault();
+        try {
+          const file = new File([await (await fetch(share.href)).blob()], share.download, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) return await navigator.share({ files: [file] });
+        } catch (err) { if (err.name === 'AbortError') return; }
+        const a = Object.assign(document.createElement('a'), { href: share.href, download: share.download });
+        a.click();
+      }
+    });
+    viewer.addEventListener('click', () => viewer.close());
+  </script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

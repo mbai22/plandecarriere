@@ -77,7 +77,8 @@
       ['ecoles.html', 'school', 'Écoles gratuites'],
       ['freelance.html', 'briefcase', 'Freelance'],
       ['prospection.html', 'handshake', 'Prospection'],
-      ['devis.html', 'receipt-text', 'Devis']
+      ['devis.html', 'receipt-text', 'Devis'],
+      ['modeles.html', 'images', 'Mes modèles']
     ] },
     { title: 'MON PARCOURS', items: [
       ['profil.html', 'user-round', 'Profil'],

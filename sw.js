@@ -1,13 +1,13 @@
 // Service worker: makes the site installable and usable offline.
 // Bump VERSION whenever pages change so phones pick up the new files.
-const VERSION = 'v12-2026-12-26';
+const VERSION = 'v13-2026-12-26';
 const CACHE = `carriere-${VERSION}`;
 
 const PAGES = [
   'index.html', 'dashboard.html', 'orientation.html', 'urgent.html', 'emplois.html', 'bourses.html',
   'masters.html', 'grants.html', 'ecoles.html', 'freelance.html', 'profil.html', 'competences.html',
   'objectifs.html', 'projets.html', 'plan4.html', 'plan.html', 'plateformes.html', 'certifications.html',
-  'ressources.html', 'cv.html', 'prospection.html', 'devis.html'
+  'ressources.html', 'cv.html', 'prospection.html', 'devis.html', 'modeles.html'
 ];
 const PRECACHE = [
   './', ...PAGES, 'dashboard.css', 'app.js', 'prospects.enc.json', 'manifest.webmanifest',
