@@ -20,6 +20,7 @@
     .shot .open { border: 0; padding: 0; background: none; cursor: zoom-in; display: block; }
     .shot img { width: 100%; height: 280px; object-fit: contain; display: block; border-radius: 10px; }
     .shot .btn { min-height: 44px; justify-content: center; }
+    .shot .open:is(a) { cursor: pointer; }
     .shot :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
     .viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; margin: 0; background: #0d1411; }
     .viewer img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-out; }
@@ -34,6 +35,10 @@
   <main>
   <div class="topbar"></div>
   <div class="head"><div><h2>Mes modèles</h2><p>Touche une image pour la montrer en grand au client, ou partage-la sur WhatsApp</p></div></div>
+  <section class="group"><h3>Mon catalogue</h3><div class="shots">
+    <div class="shot"><a class="open" href="assets/modeles/catalogue-willydev-2027.pdf" target="_blank" rel="noopener"><img src="assets/modeles/catalogue-couverture.jpg" alt="Ouvrir le catalogue Willy Dev 2027" /></a>
+    <b>Catalogue 2027, PDF de 12 pages</b><a class="btn share" href="assets/modeles/catalogue-willydev-2027.pdf" download="Catalogue-Willy-Dev-2027.pdf">Partager</a></div>
+  </div></section>
   <div id="groups"></div>
   <footer class="foot">&copy; 2026 Mbaihornom Willifred — Plan de Carrière Pro.</footer>
   </main>
@@ -49,10 +54,10 @@
     // Not lazy-loaded: one visit stores every image for offline use on the field
     document.getElementById('groups').innerHTML = GROUPS.map(([title, shots]) => `<section class="group"><h3>${title}</h3><div class="shots">${shots.map(([label, file]) => `
       <div class="shot"><button class="open" type="button"><img src="assets/modeles/${file}.png" alt="${title}, ${label}" /></button>
-      <b>${label}</b><a class="btn" href="assets/modeles/${file}.png" download="willydev-${file}.png">Partager</a></div>`).join('')}</div></section>`).join('');
+      <b>${label}</b><a class="btn share" href="assets/modeles/${file}.png" download="willydev-${file}.png">Partager</a></div>`).join('')}</div></section>`).join('');
 
-    document.getElementById('groups').addEventListener('click', async e => {
-      const open = e.target.closest('.open'), share = e.target.closest('a');
+    document.querySelector('main').addEventListener('click', async e => {
+      const open = e.target.closest('button.open'), share = e.target.closest('a.share');
       if (open) {
         const img = open.querySelector('img');
         big.src = img.src; big.alt = img.alt;
@@ -61,7 +66,8 @@
         // Without file sharing (most computers) the link simply downloads the image
         e.preventDefault();
         try {
-          const file = new File([await (await fetch(share.href)).blob()], share.download, { type: 'image/png' });
+          const blob = await (await fetch(share.href)).blob();
+          const file = new File([blob], share.download, { type: blob.type });
           if (navigator.canShare({ files: [file] })) return await navigator.share({ files: [file] });
         } catch (err) { if (err.name === 'AbortError') return; }
         const a = Object.assign(document.createElement('a'), { href: share.href, download: share.download });
