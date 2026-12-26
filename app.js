@@ -1,3 +1,68 @@
+// Access lock: every page of the dashboard stays hidden until the code is entered.
+// The code is right when it decrypts prospects.enc.json (AES-GCM, key derived with PBKDF2).
+// The derived key stays in sessionStorage, so the code is asked once per tab.
+// Only the prospect list is really encrypted: the other pages are hidden, not secret.
+(function () {
+  const KEY = 'acces-cle';
+  const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const loadFile = () => fetch('prospects.enc.json').then(r => { if (!r.ok) throw new Error('missing'); return r.json(); });
+
+  async function decrypt(file, raw) {
+    const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(file.iv) }, key, bytes(file.data));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  async function deriveKey(file, code) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(file.salt), iterations: file.iterations }, base, 256));
+  }
+  const showPage = () => document.documentElement.classList.add('unlocked');
+
+  function showLock() {
+    document.documentElement.classList.remove('unlocked');
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="lock">
+        <form class="lock-card">
+          <h1>Espace privé</h1>
+          <p>Entre ton code pour ouvrir le dashboard.</p>
+          <label for="lock-code">Code d'accès</label>
+          <input type="password" id="lock-code" autocomplete="current-password" required />
+          <button class="btn btn-primary" type="submit">Ouvrir</button>
+          <p class="lock-msg" role="alert"></p>
+          <a href="index.html">Retour à l'accueil</a>
+        </form>
+      </div>`);
+    const lock = document.querySelector('.lock'), input = lock.querySelector('input'), msg = lock.querySelector('.lock-msg');
+    input.focus();
+    lock.querySelector('form').addEventListener('submit', async e => {
+      e.preventDefault();
+      msg.textContent = 'Ouverture…';
+      let file;
+      try { file = await loadFile(); } catch (err) { msg.textContent = 'Vérifie ta connexion et recharge la page.'; return; }
+      try {
+        const raw = await deriveKey(file, input.value);
+        const data = await decrypt(file, raw);
+        try { sessionStorage.setItem(KEY, btoa(String.fromCharCode(...raw))); } catch (err) {}
+        lock.remove();
+        showPage();
+        if (window.onProspects) window.onProspects(data);
+      } catch (err) { msg.textContent = 'Code incorrect.'; input.select(); }
+    });
+  }
+
+  let kept = null;
+  try { kept = sessionStorage.getItem(KEY); } catch (e) {}
+  if (!kept) showLock();
+  else {
+    showPage();
+    // Only the prospecting page needs the decrypted list
+    if (window.onProspects) loadFile().then(file => decrypt(file, bytes(kept))).then(window.onProspects)
+      .catch(() => { sessionStorage.removeItem(KEY); showLock(); });
+  }
+
+  document.addEventListener('click', e => { if (e.target.closest('.logout')) try { sessionStorage.removeItem(KEY); } catch (err) {} });
+})();
+
 // Shared dashboard shell: builds the sidebar, the top bar and the mobile menu on every page.
 (function () {
   const NAV = [
@@ -44,7 +109,7 @@
       <div class="me">
         <div class="avatar photo" role="img" aria-label="Mbaihornom Willifred"></div>
         <div><b>Mbaihornom Willifred</b><span>Licence · Univ. de Dschang</span></div>
-        <a href="index.html" title="Déconnexion"><i data-lucide="log-out"></i></a>
+        <a href="index.html" class="logout" title="Déconnexion"><i data-lucide="log-out"></i></a>
       </div>`;
     side.insertAdjacentHTML('afterend', '<div class="scrim"></div>');
   }

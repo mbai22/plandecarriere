@@ -14,11 +14,6 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <style>
     [hidden] { display: none !important; }
-    .unlock { max-width: 420px; }
-    .unlock label { display: block; font-weight: 600; margin-bottom: 8px; }
-    .unlock .row { display: flex; gap: 8px; }
-    .unlock input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--panel); border: 1px solid var(--border-hover); border-radius: 10px; padding: 9px 12px; min-height: 42px; }
-    .unlock p { color: #b5501f; font-size: 0.84rem; margin-top: 10px; min-height: 1.5em; }
     .totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
     .total { background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
     .total b { display: block; font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
@@ -57,19 +52,6 @@
   <main>
   <div class="topbar"></div>
   <div class="head"><div><h2>Prospection janvier 2027</h2><p>2 clients par jour du lundi au vendredi, du 4 au 29 janvier</p></div></div>
-
-  <section id="lock">
-    <div class="container">
-      <form class="unlock" id="unlock">
-        <label for="code">Code d'accès</label>
-        <div class="row">
-          <input type="password" id="code" autocomplete="current-password" required />
-          <button class="btn btn-primary" type="submit">Ouvrir</button>
-        </div>
-        <p id="lock-msg" role="alert"></p>
-      </form>
-    </div>
-  </section>
 
   <section id="content" hidden>
     <div class="container">
@@ -166,8 +148,7 @@
       $('f-sector').innerHTML = options([['', 'Tous les secteurs'], ...[...new Set(PROSPECTS.map(p => p.sector))].sort().map(x => [x.replace('&', '&amp;'), x.replace('&', '&amp;')])]);
       $('f-status').innerHTML = options([['', 'Tous les statuts'], ['due', 'À relancer maintenant'], ...STATUSES.map(x => [x, x])]);
       $('replies').innerHTML = data.replies.map(([q, a]) => `<dt>${q}</dt><dd>${a}</dd>`).join('');
-      $('lock').hidden = true;
-      $('content').hidden = $('say').hidden = false;
+        $('content').hidden = $('say').hidden = false;
       render();
     }
     document.querySelector('.filters').addEventListener('change', render);
@@ -192,34 +173,8 @@
       }
     });
 
-    // The list is stored encrypted (AES-GCM, key derived from the code with PBKDF2).
-    // The derived key stays in sessionStorage so coming back from WhatsApp does not ask again.
-    const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-    const loadFile = () => fetch('prospects.enc.json').then(r => { if (!r.ok) throw new Error('missing'); return r.json(); });
-    async function decrypt(file, raw) {
-      const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
-      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(file.iv) }, key, bytes(file.data));
-      return JSON.parse(new TextDecoder().decode(plain));
-    }
-    $('unlock').addEventListener('submit', async e => {
-      e.preventDefault();
-      const msg = $('lock-msg');
-      msg.textContent = 'Ouverture…';
-      let file;
-      try { file = await loadFile(); } catch (err) { msg.textContent = 'Liste introuvable. Vérifie ta connexion et recharge la page.'; return; }
-      try {
-        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode($('code').value.normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
-        const raw = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(file.salt), iterations: file.iterations }, base, 256));
-        const data = await decrypt(file, raw);
-        try { sessionStorage.setItem(KEY + '-key', btoa(String.fromCharCode(...raw))); } catch (err) {}
-        $('code').value = msg.textContent = '';
-        openList(data);
-      } catch (err) { msg.textContent = 'Code incorrect.'; }
-    });
-    (async () => {
-      const kept = sessionStorage.getItem(KEY + '-key');
-      if (kept) try { openList(await decrypt(await loadFile(), bytes(kept))); } catch (err) { sessionStorage.removeItem(KEY + '-key'); }
-    })();
+    // app.js asks for the code, decrypts the list and hands it over here
+    window.onProspects = openList;
   </script>
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="app.js"></script>

@@ -1,6 +1,6 @@
 // Service worker: makes the site installable and usable offline.
 // Bump VERSION whenever pages change so phones pick up the new files.
-const VERSION = 'v10-2026-12-26';
+const VERSION = 'v11-2026-12-26';
 const CACHE = `carriere-${VERSION}`;
 
 const PAGES = [
@@ -28,7 +28,7 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Pages: network first so updates show up when online, cache when offline.
+// Pages and the encrypted list: network first so updates show up when online, cache when offline.
 // Everything else (CSS, JS, icons, fonts): cache first, refreshed in the background.
 self.addEventListener('fetch', event => {
   const req = event.request;
@@ -38,7 +38,7 @@ self.addEventListener('fetch', event => {
   const isCdn = /^(unpkg\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(url.hostname);
   if (!isOwn && !isCdn) return;
 
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' || url.pathname.endsWith('.enc.json')) {
     event.respondWith(
       fetch(req)
         .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })

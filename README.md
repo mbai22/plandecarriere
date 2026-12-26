@@ -42,7 +42,11 @@ Les icônes viennent de [Lucide](https://lucide.dev), chargé depuis unpkg.
 
 ## 🚀 Déploiement
 
-Hébergé sur GitHub Pages. Site statique en HTML/CSS/JS, sans étape de build.
+Hébergé sur Vercel (https://plandecarriere.vercel.app), mis à jour à chaque push sur `main`. Site statique en HTML/CSS/JS, sans étape de build.
+
+## 🔒 Accès
+
+Toutes les pages du dashboard demandent un code (`app.js`). Seules la vitrine et `cv.html` s'ouvrent sans code. Seule la liste de prospection est vraiment chiffrée : les autres pages sont masquées, mais leur contenu reste lisible dans ce dépôt.
 
 ## 📱 Application installable
 
