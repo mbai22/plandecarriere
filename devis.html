@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Devis — Mbaihornom Willifred</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1f5c45" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <style>
+    .quote { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+    .panel h3 { font-size: 0.98rem; margin-top: 6px; }
+    .panel label { display: grid; gap: 5px; font-size: 0.8rem; font-weight: 600; min-width: 0; }
+    .panel :is(input, select, textarea) { width: 100%; min-width: 0; font: inherit; font-weight: 400; font-size: 0.9rem; color: var(--ink); background: var(--panel); border: 1px solid var(--border-hover); border-radius: 10px; padding: 9px 11px; min-height: 42px; }
+    .panel textarea { resize: vertical; min-height: 76px; }
+    .panel :focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+    .line { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; }
+    .line .what { grid-column: 1 / -1; }
+    .line button { border: 0; background: none; color: #b5501f; font: inherit; font-weight: 600; font-size: 0.8rem; cursor: pointer; padding: 0 8px; min-height: 42px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btns .btn { min-height: 44px; flex: 1 1 150px; }
+    .hint { color: var(--muted); font-size: 0.8rem; }
+
+    /* The A4 sheet: white paper, Willy Dev colours */
+    .sheet { --violet: #6a3df0; --deep: #1c212e; background: #fff; color: var(--deep); border: 1px solid var(--line); padding: 14mm; font-size: 10.5pt; line-height: 1.45; max-width: 210mm; width: 100%; margin: 0 auto; }
+    .sheet .from { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 2px solid var(--violet); padding-bottom: 6mm; }
+    .sheet .from img { height: 30px; width: auto; filter: brightness(0); display: block; }
+    .sheet .from p { text-align: right; font-size: 9pt; }
+    .sheet .title { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin: 8mm 0; }
+    .sheet h2 { font-size: 22pt; line-height: 1.1; margin: 0 0 2mm; color: var(--deep); }
+    .sheet .to { text-align: right; overflow-wrap: anywhere; }
+    .sheet .to b { font-size: 12pt; }
+    .sheet table { min-width: 0; font-size: 10pt; }
+    .sheet thead { background: none; }
+    .sheet th { color: var(--deep); font-size: 9pt; text-transform: none; letter-spacing: 0; border-bottom: 1.5px solid var(--deep); padding: 2mm 1.5mm; }
+    .sheet td { padding: 2.6mm 1.5mm; border-top: 0; border-bottom: 1px solid #e3e4ea; color: var(--deep); overflow-wrap: anywhere; }
+    .sheet tr:hover td { background: none; }
+    .sheet :is(th, td):not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sheet tr, .sheet .sums, .sheet .sign { break-inside: avoid; }
+    .sheet .sums { margin: 5mm 0 0 auto; width: min(100%, 86mm); }
+    .sheet .sums div { display: flex; justify-content: space-between; gap: 12px; padding: 1.4mm 1.5mm; font-variant-numeric: tabular-nums; }
+    .sheet .sums .due { font-size: 13pt; font-weight: 700; color: var(--violet); border-top: 1.5px solid var(--deep); padding-top: 2.4mm; }
+    .sheet h3 { font-size: 11pt; margin: 8mm 0 2mm; color: var(--deep); }
+    .sheet ul { padding-left: 5mm; }
+    .sheet li { margin-bottom: 1mm; }
+    .sheet .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 10mm; }
+    .sheet .sign div { min-height: 30mm; border-top: 1px solid var(--deep); padding-top: 2mm; font-size: 9.5pt; }
+
+    @media (max-width: 1100px) { .quote { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 600px) {
+      .panel :is(input, select, textarea) { font-size: 16px; }
+      .sheet { padding: 18px 14px; }
+      .sheet .from, .sheet .title { flex-direction: column; gap: 10px; }
+      .sheet .from p, .sheet .to { text-align: left; }
+      .sheet table { font-size: 8.6pt; }
+    }
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      body { background: #fff; }
+      .side, .scrim, .topbar, .head, .panel, .foot { display: none !important; }
+      .app, .quote { display: block; }
+      main { padding: 0; }
+      .sheet { border: 0; padding: 0; max-width: none; font-size: 10.5pt; }
+      .sheet .from, .sheet .title { flex-direction: row; }
+      .sheet .from p, .sheet .to { text-align: right; }
+      .sheet table { font-size: 10pt; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+  <aside class="side" id="side"></aside>
+  <main>
+  <div class="topbar"></div>
+  <div class="head"><div><h2>Devis</h2><p>Choisis le client et les services, le total se calcule tout seul</p></div></div>
+
+  <div class="quote">
+    <form class="panel" id="form">
+      <h3>Client</h3>
+      <label>Nom du client ou de l'entreprise<input name="client" list="clients" autocomplete="off" /></label>
+      <datalist id="clients"></datalist>
+      <div class="two">
+        <label>Téléphone<input name="phone" type="tel" /></label>
+        <label>Adresse<input name="address" /></label>
+      </div>
+      <label>Projet<input name="project" placeholder="Ex. : site pour présenter vos appartements" /></label>
+
+      <h3>Services</h3>
+      <label>Ajouter un service<select id="add"></select></label>
+      <div id="lines" class="panel" style="border:0;padding:0"></div>
+      <label>Remise (FCFA)<input name="discount" type="number" min="0" step="1000" inputmode="numeric" /></label>
+
+      <h3>Conditions</h3>
+      <div class="two">
+        <label>Numéro du devis<input name="number" /></label>
+        <label>Date<input name="date" type="date" /></label>
+        <label>Acompte (%)<input name="deposit" type="number" min="0" max="100" inputmode="numeric" /></label>
+        <label>Valable (jours)<input name="valid" type="number" min="1" inputmode="numeric" /></label>
+      </div>
+      <label>Délai de livraison<input name="delay" /></label>
+      <label>Moyens de paiement<input name="payment" /></label>
+      <label>Autres conditions (une par ligne)<textarea name="terms" rows="4"></textarea></label>
+
+      <div class="btns">
+        <button class="btn btn-primary" type="button" id="pdf">Enregistrer en PDF</button>
+        <button class="btn" type="button" id="wa">Message WhatsApp</button>
+        <button class="btn" type="button" id="new">Nouveau devis</button>
+      </div>
+      <p class="hint" id="hint" role="status">Pour le PDF, choisis « Enregistrer au format PDF » comme imprimante. Joins ensuite le fichier dans WhatsApp.</p>
+    </form>
+
+    <article class="sheet" id="sheet" aria-label="Aperçu du devis"></article>
+  </div>
+
+  <footer class="foot">&copy; 2026 Mbaihornom Willifred — Plan de Carrière Pro.</footer>
+  </main>
+</div>
+  <script>
+    // Starting prices published on willydev.online (December 2026)
+    const SERVICES = [
+      ['Sites et applications', [
+        ['Site vitrine, 5 pages, adapté au téléphone', 150000], ['Page supplémentaire', 15000], ['Boutique en ligne : catalogue, panier, commandes', 350000],
+        ['Application web sur mesure', 300000], ['Application mobile Android', 500000], ['Refonte de site', 100000]]],
+      ['Options de site', [
+        ['Nom de domaine et hébergement, 1 an', 45000], ['Paiement Mobile Money (Airtel Money, Moov Money)', 75000], ['Site en plusieurs langues', 50000],
+        ['Rédaction des textes', 30000], ['Référencement Google renforcé', 40000], ['Formation pour gérer le contenu', 20000]]],
+      ['Design', [['Logo et identité visuelle', 50000], ['Charte graphique complète', 60000], ['Affiche ou visuel', 0]]],
+      ['Vidéo', [['Montage vidéo', 40000], ['Animations, motion design', 30000], ['Sous-titres et formats réseaux sociaux', 15000]]],
+      ['Autre', [['Autre service', 0]]]
+    ];
+    const KEY = 'devis-brouillon', COUNT = 'devis-numero';
+    const $ = id => document.getElementById(id);
+    const form = $('form');
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+    const num = v => Math.max(0, Math.round(Number(v) || 0));
+    const money = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0FCFA';
+    const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const dayText = d => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    function blank() {
+      const n = num(read(COUNT)) + 1, today = new Date();
+      return {
+        client: '', phone: '', address: '', project: '', discount: '', number: `${today.getFullYear()}-${String(n).padStart(3, '0')}`,
+        date: isoDay(today), deposit: 50, valid: 30, delay: '2 à 4 semaines après réception de l\'acompte et de vos contenus', payment: 'Espèces ou Mobile Money',
+        terms: 'Deux séries de corrections sont comprises.\nVous fournissez les textes, photos et logos nécessaires.\nToute demande en plus fait l\'objet d\'un nouveau devis.',
+        lines: []
+      };
+    }
+    let q = blank();
+    try { q = { ...q, ...JSON.parse(read(KEY)) }; } catch (e) {}
+
+    const totals = () => {
+      const sub = q.lines.reduce((t, l) => t + num(l.qty) * num(l.price), 0);
+      const discount = Math.min(num(q.discount), sub), total = sub - discount;
+      const deposit = Math.round(total * Math.min(num(q.deposit), 100) / 100);
+      return { sub, discount, total, deposit, rest: total - deposit };
+    };
+
+    function renderSheet() {
+      const t = totals(), date = q.date ? new Date(q.date + 'T12:00:00') : new Date();
+      const end = new Date(date); end.setDate(end.getDate() + num(q.valid));
+      const conditions = [
+        q.delay && `Délai : ${q.delay}.`,
+        t.deposit && t.rest ? `Paiement : ${money(t.deposit)} à la commande, puis ${money(t.rest)} à la livraison.` : t.deposit ? `Paiement : ${money(t.deposit)} à la commande.` : 'Paiement à la livraison.',
+        q.payment && `Moyens de paiement : ${q.payment}.`,
+        ...q.terms.split('\n').map(x => x.trim())
+      ].filter(Boolean).map(x => x.replace(/\.+$/, '.'));
+      $('sheet').innerHTML = `
+        <header class="from">
+          <img src="assets/logo-willydev.png" alt="Willy Dev" />
+          <p><b>Mbaihornom Willifred</b><br>Sites web, design graphique, vidéo<br>N'Djaména, Tchad<br>+235 87 26 88 96<br>contact@willydev.online · willydev.online</p>
+        </header>
+        <div class="title">
+          <div><h2>Devis</h2>N° ${esc(q.number)}<br>Date : ${dayText(date)}<br>Valable jusqu'au ${dayText(end)}</div>
+          <div class="to">Pour<br><b>${esc(q.client) || 'Nom du client'}</b>${q.address ? '<br>' + esc(q.address) : ''}${q.phone ? '<br>' + esc(q.phone) : ''}</div>
+        </div>
+        ${q.project ? `<p style="margin-bottom:5mm"><b>Projet :</b> ${esc(q.project)}</p>` : ''}
+        <table>
+          <thead><tr><th>Service</th><th>Qté</th><th>Prix</th><th>Total</th></tr></thead>
+          <tbody>${q.lines.map(l => `<tr><td>${esc(l.what)}</td><td>${num(l.qty)}</td><td>${money(num(l.price))}</td><td>${money(num(l.qty) * num(l.price))}</td></tr>`).join('') || '<tr><td>Ajoute un service</td><td></td><td></td><td></td></tr>'}</tbody>
+        </table>
+        <div class="sums">
+          ${t.discount ? `<div><span>Sous-total</span><span>${money(t.sub)}</span></div><div><span>Remise</span><span>− ${money(t.discount)}</span></div>` : ''}
+          <div class="due"><span>Total à payer</span><span>${money(t.total)}</span></div>
+        </div>
+        <h3>Conditions</h3>
+        <ul>${conditions.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="sign"><div>Willy Dev</div><div>Le client : date, signature et mention « Bon pour accord »</div></div>`;
+      store(KEY, JSON.stringify(q));
+    }
+
+    function renderLines() {
+      $('lines').innerHTML = q.lines.map((l, i) => `<div class="line" data-i="${i}">
+        <input class="what" data-f="what" aria-label="Service" value="${esc(l.what)}" />
+        <input data-f="qty" aria-label="Quantité" type="number" min="1" inputmode="numeric" value="${esc(l.qty)}" />
+        <input data-f="price" aria-label="Prix en FCFA" type="number" min="0" step="1000" inputmode="numeric" value="${esc(l.price)}" />
+        <button type="button">Retirer</button></div>`).join('');
+    }
+    function fill() {
+      for (const el of form.elements) if (el.name) el.value = q[el.name] ?? '';
+      renderLines();
+      renderSheet();
+    }
+
+    $('add').innerHTML = '<option value="">Choisir…</option>' + SERVICES.map(([group, list], g) =>
+      `<optgroup label="${group}">${list.map(([what, price], i) => `<option value="${g}-${i}">${what}${price ? ' · ' + money(price) : ''}</option>`).join('')}</optgroup>`).join('');
+    $('add').addEventListener('change', e => {
+      if (!e.target.value) return;
+      const [g, i] = e.target.value.split('-'), [what, price] = SERVICES[g][1][i];
+      q.lines.push({ what, qty: 1, price });
+      e.target.value = '';
+      renderLines();
+      renderSheet();
+    });
+    form.addEventListener('input', e => {
+      const row = e.target.closest('.line');
+      if (row) q.lines[row.dataset.i][e.target.dataset.f] = e.target.value;
+      else if (e.target.name) q[e.target.name] = e.target.value;
+      else return;
+      renderSheet();
+    });
+    $('lines').addEventListener('click', e => {
+      if (!e.target.matches('button')) return;
+      q.lines.splice(e.target.closest('.line').dataset.i, 1);
+      renderLines();
+      renderSheet();
+    });
+
+    // A quote is ready when it has a client and every line has a name and a price
+    function problem() {
+      if (!q.client.trim()) return 'Écris d\'abord le nom du client.';
+      if (!q.lines.length) return 'Ajoute au moins un service.';
+      if (q.lines.some(l => !String(l.what).trim() || !num(l.qty) || !num(l.price))) return 'Il manque un nom, une quantité ou un prix dans les services.';
+      return '';
+    }
+    const ready = () => { const p = problem(); if (p) $('hint').textContent = p; return !p; };
+
+    $('pdf').addEventListener('click', () => {
+      if (!ready()) return;
+      const old = document.title;
+      document.title = `Devis ${q.number} - ${q.client}`.replace(/[\\/:*?"<>|]/g, ' '); // becomes the PDF file name
+      window.addEventListener('afterprint', () => { document.title = old; }, { once: true });
+      window.print();
+    });
+    $('wa').addEventListener('click', () => {
+      if (!ready()) return;
+      const digits = q.phone.replace(/\D/g, '').replace(/^00/, ''), tel = digits.length === 8 ? '235' + digits : digits, t = totals();
+      const text = `Bonjour, voici votre devis n° ${q.number}${q.project ? ` pour : ${q.project}` : ''}.\n\nTotal : ${money(t.total)}${t.deposit && t.rest ? `, dont ${money(t.deposit)} à la commande` : ''}.\n\nJe vous joins le PDF. Dites-moi si vous avez des questions.\n\nWillifred, Willy Dev`;
+      window.open(`https://wa.me/${tel}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
+    $('new').addEventListener('click', () => {
+      if (q.lines.length && !confirm('Effacer ce devis et en commencer un autre ?')) return;
+      const used = q.number.match(/(\d+)$/);
+      if (used && !problem()) store(COUNT, Math.max(num(read(COUNT)), num(used[1])));
+      q = blank();
+      fill();
+    });
+    fill();
+
+    // app.js hands over the decrypted prospects: picking one fills in the phone and address
+    window.onProspects = data => {
+      $('clients').innerHTML = data.prospects.map(p => `<option value="${esc(p.name)}"></option>`).join('');
+      form.elements.client.addEventListener('input', e => {
+        const p = data.prospects.find(x => x.name === e.target.value);
+        if (!p) return;
+        q.phone = '+235 ' + p.tel.match(/../g).join(' ');
+        q.address = p.place;
+        form.elements.phone.value = q.phone;
+        form.elements.address.value = q.address;
+      });
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

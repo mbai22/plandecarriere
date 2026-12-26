@@ -30,6 +30,7 @@ Licence obtenue à l'Université de Dschang : poursuivre en master pour passer �
 | `masters.html` | Programmes Master |
 | `freelance.html` | Plateformes freelance |
 | `prospection.html` | Clients à contacter en janvier 2027, messages WhatsApp prêts, liste chiffrée (`prospects.enc.json`) ouverte avec un code |
+| `devis.html` | Modèle de devis : services, total, acompte, export PDF |
 | `ressources.html` | Liens et coordonnées |
 
 ## 🎨 Structure

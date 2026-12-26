@@ -55,7 +55,7 @@
   if (!kept) showLock();
   else {
     showPage();
-    // Only the prospecting page needs the decrypted list
+    // Only the prospecting and quote pages need the decrypted list
     if (window.onProspects) loadFile().then(file => decrypt(file, bytes(kept))).then(window.onProspects)
       .catch(() => { sessionStorage.removeItem(KEY); showLock(); });
   }
@@ -76,7 +76,8 @@
       ['grants.html', 'hand-coins', 'Grants'],
       ['ecoles.html', 'school', 'Écoles gratuites'],
       ['freelance.html', 'briefcase', 'Freelance'],
-      ['prospection.html', 'handshake', 'Prospection']
+      ['prospection.html', 'handshake', 'Prospection'],
+      ['devis.html', 'receipt-text', 'Devis']
     ] },
     { title: 'MON PARCOURS', items: [
       ['profil.html', 'user-round', 'Profil'],
